@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK1 汉语学习 | Học tiếng Trung HSK1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-50: #f5f3ff;
+            --primary-100: #ede9fe;
+            --primary-200: #ddd6fe;
+            --primary-500: #8b5cf6;
+            --primary-600: #7c3aed;
+            --primary-700: #6d28d9;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --danger: #f97316;
+            --danger-light: #ffedd5;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --text-tertiary: #9ca3af;
+            --bg-page: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --shadow-soft: 0 4px 20px -2px rgba(139, 92, 246, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 8px 32px -4px rgba(139, 92, 246, 0.12), 0 4px 12px -4px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 16px 48px -8px rgba(139, 92, 246, 0.18), 0 8px 20px -6px rgba(0, 0, 0, 0.06);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 50%, #f0f9ff 100%);
+            background-attachment: fixed;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-200); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-500); }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s var(--ease-smooth);
+        }
+        .glass-card:hover {
+            box-shadow: var(--shadow-card);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500) 0%, #ec4899 100%);
+            color: white;
+            transition: all 0.3s var(--ease-smooth);
+            box-shadow: 0 4px 12px -2px rgba(139, 92, 246, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -4px rgba(139, 92, 246, 0.5); }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-secondary);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s var(--ease-smooth);
+        }
+        .btn-ghost:hover { background: white; color: var(--text-primary); border-color: var(--primary-200); }
+
+        .page-section { animation: fadeIn 0.4s var(--ease-smooth); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-flip { perspective: 1200px; }
+        .card-inner {
+            transition: transform 0.8s var(--ease-bounce);
+            transform-style: preserve-3d;
+        }
+        .card-flip.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .card-back { transform: rotateY(180deg); }
+
+        .float-animation { animation: float 4s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .pop-in { animation: popIn 0.5s var(--ease-bounce); }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .option-btn { transition: all 0.25s var(--ease-smooth); border: 2px solid transparent; }
+        .option-btn:hover { border-color: var(--primary-200); background: var(--primary-50); transform: translateX(4px); }
+
+        .input-field {
+            transition: all 0.3s var(--ease-smooth);
+            border: 2px solid #f3f4f6;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+            background: white;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary-500), #ec4899);
+            border-radius: 999px;
+            transition: width 0.5s var(--ease-smooth);
+        }
+
+        .nav-active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.15));
+            color: var(--primary-700);
+            font-weight: 600;
+        }
+
+        /* 游戏专用样式 */
+        .game-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .game-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .game-card.flipped .game-card-inner { transform: rotateY(180deg); }
+        .game-card-front, .game-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .game-card-front {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            font-size: 2rem;
+        }
+        .game-card-back {
+            background: white;
+            transform: rotateY(180deg);
+            font-weight: bold;
+            border: 2px solid #e5e7eb;
+        }
+        .game-card.matched .game-card-back {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        /* 打地鼠游戏 */
+        .hole {
+            background: #78350f;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+        .mole {
+            position: absolute;
+            bottom: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: bottom 0.3s var(--ease-bounce);
+            font-size: 3rem;
+            cursor: pointer;
+        }
+        .hole.up .mole { bottom: 10%; }
+
+        /* 电影场景动画 */
+        .movie-scene {
+            transition: opacity 0.8s ease-in-out;
+        }
+        .movie-scene.hidden { opacity: 0; pointer-events: none; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-50">
+        <div class="glass-card border-0 border-b border-white/50 rounded-none">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-gradient-to-br from-violet-500 to-pink-500 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-violet-500/30">
+                            汉
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-bold text-gray-800 leading-tight">HSK1 汉语学习</h1>
+                            <p class="text-xs text-gray-500">Học tiếng Trung cấp HSK1</p>
+                        </div>
+                    </div>
+                    <button id="musicToggle" class="w-11 h-11 rounded-xl btn-ghost flex items-center justify-center" title="Bật/Tắt nhạc">
+                        <svg id="musicOn" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                        </svg>
+                        <svg id="musicOff" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 功能导航 -->
+                <nav class="flex gap-2 mt-4 overflow-x-auto pb-1 text-sm no-scrollbar">
+                    <button data-page="home" class="nav-btn nav-active px-4 py-2.5 rounded-xl whitespace-nowrap transition-all">
+                        首页<br><span class="text-xs opacity-80 font-normal">Trang chủ</span>
+                    </button>
+                    <button data-page="vocab" class="nav-btn px-4 py-2.5 rounded-xl whitespace-nowrap text-gray-600 hover:bg-white/60 transition-all">
+                        单词学习<br><span class="text-xs opacity-80 font-normal">Học từ vựng</span>
+                    </button>
+                    <button data-page="hanzi" class="nav-btn px-4 py-2.5 rounded-xl whitespace-nowrap text-gray-600 hover:bg-white/60 transition-all">
+                        汉字笔顺<br><span class="text-xs opacity-80 font-normal">Bút tự Hán tự</span>
+                    </button>
+                    <button data-page="exercise" class="nav-btn px-4 py-2.5 rounded-xl whitespace-nowrap text-gray-600 hover:bg-white/60 transition-all">
+                        练习中心<br><span class="text-xs opacity-80 font-normal">Luyện tập</span>
+                    </button>
+                    <button data-page="wrong" class="nav-btn px-4 py-2.5 rounded-xl whitespace-nowrap text-gray-600 hover:bg-white/60 transition-all">
+                        错题本<br><span class="text-xs opacity-80 font-normal">Sổ lỗi sai</span>
+                    </button>
+                    <button data-page="movie" class="nav-btn px-4 py-2.5 rounded-xl whitespace-nowrap text-gray-600 hover:bg-white/60 transition-all">
+                        情景小电影<br><span class="text-xs opacity-80 font-normal">Phim hoạt cảnh</span>
+                    </button>
+                    <button data-page="game" class="nav-btn px-4 py-2.5 rounded-xl whitespace-nowrap text-gray-600 hover:bg-white/60 transition-all">
+                        趣味游戏<br><span class="text-xs opacity-80 font-normal">Trò chơi</span>
+                    </button>
+                    <button data-page="teacher" class="nav-btn px-4 py-2.5 rounded-xl whitespace-nowrap text-gray-600 hover:bg-white/60 transition-all">
+                        教师中心<br><span class="text-xs opacity-80 font-normal">Trung tâm GV</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- 首页 -->
+        <section id="page-home" class="page-section">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">Chào mừng bạn! 🎉</h2>
+                <p class="text-gray-500">Chọn bài học và bắt đầu hành trình học tiếng Trung cùng mình nhé.</p>
+                <p class="text-gray-500 text-sm">选择课程，开启你的汉语学习之旅吧。</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center mb-3">📚</div>
+                    <p class="text-sm text-gray-500 mb-1">已学单词<br><span class="text-xs">Từ đã học</span></p>
+                    <p id="stat-words" class="text-2xl font-bold text-gray-800">0</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center mb-3">✍️</div>
+                    <p class="text-sm text-gray-500 mb-1">完成练习<br><span class="text-xs">Bài tập hoàn thành</span></p>
+                    <p id="stat-exercise" class="text-2xl font-bold text-gray-800">0</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">✅</div>
+                    <p class="text-sm text-gray-500 mb-1">正确率<br><span class="text-xs">Tỷ lệ đúng</span></p>
+                    <p id="stat-accuracy" class="text-2xl font-bold text-gray-800">0%</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mb-3">🎮</div>
+                    <p class="text-sm text-gray-500 mb-1">游戏最高分<br><span class="text-xs">Điểm cao nhất</span></p>
+                    <p id="stat-game" class="text-2xl font-bold text-gray-800">0</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Danh sách bài học | 课程列表</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="courseList">
+                <!-- 课程卡片JS生成 -->
+            </div>
+        </section>
+
+        <!-- 单词学习页面 -->
+        <section id="page-vocab" class="page-section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800" id="vocab-title">Bài 1: 你好！</h2>
+                    <p class="text-gray-500 text-sm">Nhấp vào thẻ để xem nghĩa | 点击卡片查看释义</p>
+                </div>
+                <button onclick="switchPage('home')" class="btn-ghost px-4 py-2 rounded-xl text-sm">
+                    Quay lại | 返回
+                </button>
+            </div>
+
+            <div class="max-w-md mx-auto">
+                <div class="card-flip w-full h-96 cursor-pointer" id="wordCard">
+                    <div class="card-inner w-full h-full relative">
+                        <div class="card-front glass-card rounded-3xl p-8 flex flex-col items-center justify-center">
+                            <div class="text-7xl font-bold text-gray-800 mb-3" id="word-hanzi">你好</div>
+                            <div class="text-2xl text-violet-600 font-medium mb-8" id="word-pinyin">nǐ hǎo</div>
+                            <div class="w-36 h-36 bg-gradient-to-br from-violet-100 to-pink-100 rounded-3xl flex items-center justify-center text-7xl float-animation" id="word-emoji">👋</div>
+                            <p class="text-gray-400 text-sm mt-8">Nhấp thẻ để xem nghĩa tiếng Việt</p>
+                            <p class="text-gray-400 text-xs">点击卡片查看越南语释义</p>
+                        </div>
+                        <div class="card-back bg-gradient-to-br from-violet-500 to-pink-500 rounded-3xl shadow-xl p-8 flex flex-col items-center justify-center text-white">
+                            <div class="text-3xl font-bold mb-5" id="word-viet">Xin chào</div>
+                            <div class="w-full bg-white/20 rounded-2xl p-4 mb-6 backdrop-blur-sm">
+                                <p class="text-xs opacity-80 mb-1">Ví dụ | 例句：</p>
+                                <p class="text-lg font-medium" id="word-example">你好，我是小兰。</p>
+                                <p class="text-sm opacity-80" id="word-example-pinyin">nǐ hǎo, wǒ shì Xiǎo Lán.</p>
+                                <p class="text-sm opacity-80" id="word-example-viet">Xin chào, tôi là Tiểu Lan.</p>
+                            </div>
+                            <button id="playWordBtn" class="bg-white text-violet-600 px-6 py-2.5 rounded-full font-medium hover:bg-gray-50 transition-colors shadow-lg">
+                                🔊 Nghe phát âm | 听发音
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mt-8">
+                    <button id="prevWord" class="btn-ghost px-5 py-3 rounded-xl font-medium">← Từ trước</button>
+                    <span class="text-gray-500 font-medium" id="wordProgress">1 / 12</span>
+                    <button id="nextWord" class="btn-primary px-5 py-3 rounded-xl font-medium">Tiếp theo →</button>
+                </div>
+
+                <div id="vocabEndButtons" class="hidden mt-8 flex gap-4 justify-center">
+                    <button onclick="switchPage('home')" class="btn-ghost px-6 py-3 rounded-xl font-medium">Thoát | 退出</button>
+                    <button onclick="switchPage('exercise'); startExercise('vocab')" class="btn-primary px-6 py-3 rounded-xl font-medium">Bắt đầu luyện tập | 开始练习</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 汉字笔顺页面 -->
+        <section id="page-hanzi" class="page-section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">Bút tự Hán tự | 汉字笔顺</h2>
+                    <p class="text-gray-500 text-sm">Xem动画 bút tự và luyện viết | 看笔顺动画，练习书写</p>
+                </div>
+                <button onclick="switchPage('home')" class="btn-ghost px-4 py-2 rounded-xl text-sm">Quay lại | 返回</button>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="glass-card rounded-2xl p-5 mb-6">
+                    <p class="text-gray-600 text-sm mb-3">Chọn Hán tự để xem bút tự | 选择汉字查看笔顺：</p>
+                    <div class="flex flex-wrap gap-2" id="hanziList"></div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex flex-col md:flex-row gap-8 items-center justify-center">
+                        <div class="flex flex-col items-center">
+                            <div id="hanzi-target" class="w-64 h-64 bg-gray-50/50 rounded-2xl border-2 border-gray-100"></div>
+                            <p class="text-center text-violet-600 font-medium mt-3" id="hanzi-pinyin">nǐ hǎo</p>
+                        </div>
+                        <div class="flex md:flex-col gap-3 w-full md:w-auto">
+                            <button id="animateBtn" class="flex-1 md:flex-none btn-primary px-6 py-3 rounded-xl font-medium">▶️ 播放动画</button>
+                            <button id="quizBtn" class="flex-1 md:flex-none bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-xl font-medium transition-all shadow-lg shadow-emerald-500/30 hover:-translate-y-0.5">✍️ 描红练习</button>
+                            <button id="resetBtn" class="flex-1 md:flex-none btn-ghost px-6 py-3 rounded-xl font-medium">🔄 重置</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 mt-6 bg-gradient-to-r from-violet-50/50 to-pink-50/50">
+                    <h4 class="font-bold text-gray-800 mb-2">📖 Giải thích ý nghĩa | 字义解释</h4>
+                    <p class="text-gray-600 leading-relaxed" id="hanzi-explain">
+                        "你" là đại từ nhân xưng chỉ người nghe, nghĩa là "bạn, anh". <br>
+                        你：第二人称代词，指对方，意思是“你、您”。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 练习中心页面 -->
+        <section id="page-exercise" class="page-section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">Trung tâm luyện tập | 练习中心</h2>
+                    <p class="text-gray-500 text-sm">Luyện tập 4 kỹ năng: Nghe - Nói - Đọc - Viết</p>
+                </div>
+                <button onclick="switchPage('home')" class="btn-ghost px-4 py-2 rounded-xl text-sm">Quay lại | 返回</button>
+            </div>
+
+            <!-- 练习类型选择 -->
+            <div id="exerciseTypeSelect" class="max-w-2xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-4 mb-8">
+                    <button onclick="selectExerciseType('vocab')" class="glass-card rounded-2xl p-6 text-left group">
+                        <div class="w-12 h-12 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">📚</div>
+                        <h3 class="text-lg font-bold text-gray-800">Ôn tập từ vựng</h3>
+                        <p class="text-gray-500 text-sm">复习词汇练习</p>
+                    </button>
+                    <button onclick="selectExerciseType('grammar')" class="glass-card rounded-2xl p-6 text-left group">
+                        <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">📝</div>
+                        <h3 class="text-lg font-bold text-gray-800">Luyện tập ngữ pháp</h3>
+                        <p class="text-gray-500 text-sm">语法点练习</p>
+                    </button>
+                </div>
+
+                <h3 class="font-bold text-gray-700 mb-3">Chọn kỹ năng luyện tập | 选择练习技能：</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <button onclick="startSkillExercise('listen')" class="skill-btn glass-card rounded-2xl p-5 text-center group">
+                        <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">👂</div>
+                        <p class="font-medium text-blue-600">Nghe<br><span class="text-xs font-normal text-gray-500">听力</span></p>
+                    </button>
+                    <button onclick="startSkillExercise('speak')" class="skill-btn glass-card rounded-2xl p-5 text-center group">
+                        <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🗣️</div>
+                        <p class="font-medium text-emerald-600">Nói<br><span class="text-xs font-normal text-gray-500">口语</span></p>
+                    </button>
+                    <button onclick="startSkillExercise('read')" class="skill-btn glass-card rounded-2xl p-5 text-center group">
+                        <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">📖</div>
+                        <p class="font-medium text-amber-600">Đọc<br><span class="text-xs font-normal text-gray-500">阅读</span></p>
+                    </button>
+                    <button onclick="startSkillExercise('write')" class="skill-btn glass-card rounded-2xl p-5 text-center group">
+                        <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">✍️</div>
+                        <p class="font-medium text-violet-600">Viết<br><span class="text-xs font-normal text-gray-500">写作</span></p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 答题区域 -->
+            <div id="quizArea" class="hidden max-w-2xl mx-auto">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 relative">
+                    <!-- 新增：返回练习列表按钮 -->
+                    <button onclick="exitExercise()" class="absolute top-4 left-4 btn-ghost px-3 py-1.5 rounded-lg text-xs">
+                        ← Quay lại danh mục | 返回练习列表
+                    </button>
+
+                    <div class="mt-8">
+                        <div class="w-full bg-gray-100 rounded-full h-2 mb-6">
+                            <div id="quizProgress" class="progress-bar h-2" style="width: 0%"></div>
+                        </div>
+
+                        <div class="text-center mb-6">
+                            <span class="text-sm text-gray-500" id="quizCount">Câu 1 / 15</span>
+                            <h3 class="text-xl font-bold text-gray-800 mt-2" id="quizQuestion">题目内容</h3>
+                        </div>
+
+                        <div id="listenBtnArea" class="flex justify-center mb-6">
+                            <button id="playAudioBtn" class="px-8 py-3 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/30 hover:-translate-y-0.5">
+                                🔊 Nghe lại | 再听一遍
+                            </button>
+                        </div>
+
+                        <div id="speakBtnArea" class="hidden flex flex-col items-center gap-4 mb-6">
+                            <button id="recordBtn" class="w-24 h-24 bg-emerald-500 text-white rounded-full font-medium hover:bg-emerald-600 transition-all text-4xl shadow-lg shadow-emerald-500/40 hover:scale-105">
+                                🎤
+                            </button>
+                            <p class="text-gray-500 text-sm">Nhấn để ghi âm | 点击录音</p>
+                        </div>
+
+                        <div id="optionsArea" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+
+                        <div id="inputArea" class="hidden mb-6">
+                            <input type="text" id="answerInput" placeholder="Nhập câu trả lời | 输入答案" class="input-field w-full px-4 py-3 rounded-xl">
+                            <button onclick="submitInputAnswer()" class="mt-4 w-full btn-primary py-3 rounded-xl font-medium">Nộp bài | 提交</button>
+                        </div>
+
+                        <div id="feedbackArea" class="hidden text-center p-4 rounded-xl mb-4">
+                            <p id="feedbackText" class="font-bold text-lg"></p>
+                            <p id="feedbackExplain" class="text-sm text-gray-600 mt-1"></p>
+                            <div class="flex gap-3 justify-center mt-3">
+                                <button id="retryBtn" class="hidden px-4 py-2 bg-orange-100 text-orange-700 rounded-lg hover:bg-orange-200 transition-colors text-sm font-medium">
+                                    Thử lại | 重做
+                                </button>
+                                <button id="nextQBtn" class="hidden px-4 py-2 btn-primary rounded-lg text-sm font-medium">
+                                    Câu tiếp theo | 下一题
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 练习结束面板 -->
+                <div id="exerciseResult" class="hidden glass-card rounded-2xl p-8 text-center">
+                    <div class="text-7xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Hoàn thành bài luyện tập!</h3>
+                    <p class="text-gray-500 mb-6">你完成了本组练习，太棒了！</p>
+                    <div class="grid grid-cols-2 gap-4 mb-8 max-w-xs mx-auto">
+                        <div class="bg-emerald-50 rounded-2xl p-4">
+                            <p class="text-sm text-gray-500">Số câu đúng</p>
+                            <p class="text-2xl font-bold text-emerald-600" id="resultCorrect">0</p>
+                        </div>
+                        <div class="bg-orange-50 rounded-2xl p-4">
+                            <p class="text-sm text-gray-500">Số câu sai</p>
+                            <p class="text-2xl font-bold text-orange-600" id="resultWrong">0</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 justify-center flex-wrap">
+                        <button onclick="exitExercise()" class="btn-ghost px-6 py-3 rounded-xl font-medium">Về danh mục | 返回列表</button>
+                        <button onclick="continueExercise()" class="btn-primary px-6 py-3 rounded-xl font-medium">Tiếp tục | 再练一组</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 错题本页面 -->
+        <section id="page-wrong" class="page-section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">Sổ lỗi sai | 错题本</h2>
+                    <p class="text-gray-500 text-sm">Ôn tập lại những câu đã sai | 复习做错的题目</p>
+                </div>
+                <button onclick="switchPage('home')" class="btn-ghost px-4 py-2 rounded-xl text-sm">Quay lại | 返回</button>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <div class="flex gap-2 mb-5 flex-wrap">
+                    <button onclick="filterWrong('all')" class="wrong-filter px-4 py-2 rounded-lg text-sm font-medium bg-violet-100 text-violet-700">Tất cả | 全部</button>
+                    <button onclick="filterWrong('vocab')" class="wrong-filter px-4 py-2 rounded-lg text-sm font-medium btn-ghost">Từ vựng | 词汇</button>
+                    <button onclick="filterWrong('grammar')" class="wrong-filter px-4 py-2 rounded-lg text-sm font-medium btn-ghost">Ngữ pháp | 语法</button>
+                </div>
+
+                <div id="wrongList" class="space-y-3"></div>
+                <div id="emptyWrong" class="text-center py-20 text-gray-400">
+                    <div class="text-6xl mb-4">✨</div>
+                    <p class="text-lg font-medium">Chưa có câu lỗi sai nào!</p>
+                    <p class="text-sm mt-1">还没有错题，继续加油！</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 情景小电影页面 -->
+        <section id="page-movie" class="page-section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">Phim hoạt cảnh | 情景小电影</h2>
+                    <p class="text-gray-500 text-sm">Xem phim và học từ vựng trong tình huống thực tế</p>
+                </div>
+                <button onclick="exitMovie()" class="btn-ghost px-4 py-2 rounded-xl text-sm">Thoát | 退出</button>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <!-- 电影播放器 -->
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-video bg-gradient-to-br from-violet-600 to-pink-600">
+                    <!-- 场景1 -->
+                    <div class="movie-scene absolute inset-0 flex items-center justify-center" id="scene1">
+                        <div class="text-white text-center px-6">
+                            <div class="text-8xl mb-4">👧🇻🇳</div>
+                            <p class="text-xl font-medium">小兰 đến trường học tiếng Trung</p>
+                            <p class="text-sm opacity-80">Tiểu Lan đến trường học tiếng Trung</p>
+                        </div>
+                    </div>
+                    <!-- 场景2 -->
+                    <div class="movie-scene hidden absolute inset-0 flex items-center justify-center" id="scene2">
+                        <div class="text-white text-center px-6">
+                            <div class="text-8xl mb-4">👧👩‍🏫</div>
+                            <p class="text-xl font-medium">你好！</p>
+                            <p class="text-sm opacity-80">nǐ hǎo! / Xin chào!</p>
+                        </div>
+                    </div>
+                    <!-- 场景3 -->
+                    <div class="movie-scene hidden absolute inset-0 flex items-center justify-center" id="scene3">
+                        <div class="text-white text-center px-6">
+                            <div class="text-8xl mb-4">👩‍🏫😊</div>
+                            <p class="text-xl font-medium">你好！你叫什么名字？</p>
+                            <p class="text-sm opacity-80">nǐ hǎo! nǐ jiào shénme míngzì?</p>
+                        </div>
+                    </div>
+                    <!-- 场景4 -->
+                    <div class="movie-scene hidden absolute inset-0 flex items-center justify-center" id="scene4">
+                        <div class="text-white text-center px-6">
+                            <div class="text-8xl mb-4">👧💬</div>
+                            <p class="text-xl font-medium">我叫小兰。我是越南人。</p>
+                            <p class="text-sm opacity-80">wǒ jiào Xiǎo Lán. wǒ shì Yuènán rén.</p>
+                        </div>
+                    </div>
+
+                    <!-- 底部字幕条 -->
+                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent">
+                        <p class="text-white text-xl font-medium text-center" id="movieSubtitleCn">你好！我是小兰。</p>
+                        <p class="text-white/80 text-sm text-center" id="movieSubtitlePy">nǐ hǎo! wǒ shì Xiǎo Lán.</p>
+                        <p class="text-white/80 text-sm text-center" id="movieSubtitleViet">Xin chào! Tôi là Tiểu Lan.</p>
+                    </div>
+
+                    <!-- 进度条 -->
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/20">
+                        <div id="movieProgress" class="h-full bg-white transition-all duration-100" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4 mt-6">
+                    <button id="playMovieBtn" class="btn-primary px-10 py-3 rounded-full font-medium">▶️ Phát | 播放</button>
+                    <button id="pauseMovieBtn" class="btn-ghost px-10 py-3 rounded-full font-medium hidden">⏸️ Tạm dừng | 暂停</button>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 mt-6">
+                    <h4 class="font-bold text-gray-800 mb-3">📌 Từ vựng trong phim | 片中词汇：</h4>
+                    <div class="flex flex-wrap gap-2" id="movieVocab">
+                        <!-- JS动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 趣味游戏页面 -->
+        <section id="page-game" class="page-section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">Trò chơi vui nhộn | 趣味游戏</h2>
+                    <p class="text-gray-500 text-sm">Chơi game cùng nhau học từ vựng nhé!</p>
+                </div>
+                <button onclick="switchPage('home')" class="btn-ghost px-4 py-2 rounded-xl text-sm">Quay lại | 返回</button>
+            </div>
+
+            <!-- 游戏选择 -->
+            <div id="gameSelect" class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="startGame('memory')">
+                    <div class="text-6xl mb-4 text-center">🃏</div>
+                    <h3 class="text-xl font-bold text-gray-800 text-center mb-2">Lật thẻ ghép đôi</h3>
+                    <p class="text-gray-500 text-sm text-center mb-4">翻牌配对记忆游戏，记住汉字和越南语意思</p>
+                    <button class="w-full btn-primary py-2.5 rounded-xl font-medium">Bắt đầu chơi | 开始游戏</button>
+                </div>
+                <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="startGame('whack')">
+                    <div class="text-6xl mb-4 text-center">🔨🐹</div>
+                    <h3 class="text-xl font-bold text-gray-800 text-center mb-2">Đập chuột chữ Hán</h3>
+                    <p class="text-gray-500 text-sm text-center mb-4">打地鼠学单词，快速反应记汉字</p>
+                    <button class="w-full btn-primary py-2.5 rounded-xl font-medium">Bắt đầu chơi | 开始游戏</button>
+                </div>
+            </div>
+
+            <!-- 记忆翻牌游戏 -->
+            <div id="memoryGame" class="hidden max-w-2xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <button onclick="backToGameSelect()" class="btn-ghost px-3 py-1.5 rounded-lg text-sm">← Quay lại | 返回</button>
+                    <div class="flex gap-4 text-sm">
+                        <span>Điểm: <strong id="memoryScore">0</strong></span>
+                        <span>Thời gian: <strong id="memoryTime">0</strong>s</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-4 gap-3" id="memoryBoard">
+                    <!-- 卡片JS生成 -->
+                </div>
+            </div>
+
+            <!-- 打地鼠游戏 -->
+            <div id="whackGame" class="hidden max-w-2xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <button onclick="backToGameSelect()" class="btn-ghost px-3 py-1.5 rounded-lg text-sm">← Quay lại | 返回</button>
+                    <div class="flex gap-4 text-sm">
+                        <span>Điểm: <strong id="whackScore">0</strong></span>
+                        <span>Thời gian: <strong id="whackTime">30</strong>s</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4" id="whackBoard">
+                    <!-- 地鼠洞JS生成 -->
+                </div>
+                <div class="text-center mt-4">
+                    <p class="text-gray-600 text-sm" id="whackHint">Nhấp vào chuột có từ đúng nghĩa nhé!</p>
+                    <p class="text-gray-500 text-xs">点击对应正确意思的地鼠哦！</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教师中心页面 -->
+        <section id="page-teacher" class="page-section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">Trung tâm giáo viên | 教师中心</h2>
+                    <p class="text-gray-500 text-sm">Theo dõi tiến độ học tập của học sinh</p>
+                </div>
+                <button onclick="switchPage('home')" class="btn-ghost px-4 py-2 rounded-xl text-sm">Quay lại | 返回</button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                <div class="glass-card rounded-2xl p-5">
+                    <p class="text-gray-500 text-sm mb-1">Số học sinh | 学生总数</p>
+                    <p class="text-3xl font-bold text-gray-800">1</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5">
+                    <p class="text-gray-500 text-sm mb-1">Tổng bài tập đã làm | 总完成练习</p>
+                    <p class="text-3xl font-bold text-emerald-600" id="teacher-total-ex">0</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5">
+                    <p class="text-gray-500 text-sm mb-1">Điểm trung bình | 平均正确率</p>
+                    <p class="text-3xl font-bold text-blue-600" id="teacher-avg">0%</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden mb-6">
+                <div class="p-5 border-b border-gray-100">
+                    <h3 class="font-bold text-gray-800">Danh sách học sinh | 学生列表</h3>
+                </div>
+                <div class="divide-y divide-gray-100">
+                    <div class="p-5 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-violet-100 to-pink-100 rounded-full flex items-center justify-center text-violet-600 font-bold">H</div>
+                            <div>
+                                <p class="font-medium text-gray-800">Học sinh 1</p>
+                                <p class="text-xs text-gray-500">Bài đang học: Bài 1</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-gray-700">Tiến độ: <span id="teacher-progress">0%</span></p>
+                            <p class="text-xs text-gray-500">Lần học cuối: vừa rồi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+                <h3 class="font-bold text-gray-800 mb-4">Thống kê lỗi sai phổ biến | 高频错题统计</h3>
+                <div id="teacher-wrong-stats" class="space-y-3">
+                    <p class="text-gray-400 text-sm">Chưa có dữ liệu</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 鼓励动画弹窗 -->
+    <div id="encourageModal" class="fixed inset-0 bg-black/20 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-3xl p-8 text-center pop-in max-w-sm mx-4 shadow-2xl">
+            <div class="text-7xl mb-4" id="encourageEmoji">🌟</div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2" id="encourageTitle">Tuyệt vời!</h3>
+            <p class="text-gray-500" id="encourageSub">Bạn làm rất tốt! 你做得非常棒！</p>
+        </div>
+    </div>
+
+    <!-- 音频资源 -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+    <audio id="correctSound">
+        <source src="https://www.soundjay.com/button/sounds/button-09.mp3" type="audio/mpeg">
+    <audio id="wrongSound">
+        <source src="https://www.soundjay.com/button/sounds/button-10.mp3" type="audio/mpeg">
+    
+
+    <script>
+        // ===================== 完整15课课程数据 =====================
+        const courses = [
+            {
+                id: 1, title: "Bài 1: 你好！", titleCn: "第一课：你好！",
+                vocab: [
+                    { hanzi: "一", pinyin: "yī", viet: "Số 1", emoji: "1️⃣", example: "一个人", examplePinyin: "yí gè rén", exampleViet: "một người" },
+                    { hanzi: "二", pinyin: "èr", viet: "Số 2", emoji: "2️⃣", example: "二本书", examplePinyin: "èr běn shū", exampleViet: "hai quyển sách" },
+                    { hanzi: "三", pinyin: "sān", viet: "Số 3", emoji: "3️⃣", example: "三个人", examplePinyin: "sān gè rén", exampleViet: "ba người" },
+                    { hanzi: "十", pinyin: "shí", viet: "Số 10", emoji: "🔟", example: "十天", examplePinyin: "shí tiān", exampleViet: "mười ngày" },
+                    { hanzi: "八", pinyin: "bā", viet: "Số 8", emoji: "8️⃣", example: "八块钱", examplePinyin: "bā kuài qián", exampleViet: "tám đồng tiền" },
+                    { hanzi: "六", pinyin: "liù", viet: "Số 6", emoji: "6️⃣", example: "六岁", examplePinyin: "liù suì", exampleViet: "sáu tuổi" },
+                    { hanzi: "你", pinyin: "nǐ", viet: "Bạn, anh", emoji: "👤", example: "你好", examplePinyin: "nǐ hǎo", exampleViet: "xin chào" },
+                    { hanzi: "您", pinyin: "nín", viet: "Ngài (trọng thể)", emoji: "🧓", example: "您好", examplePinyin: "nín hǎo", exampleViet: "xin chào ạ" },
+                    { hanzi: "好", pinyin: "hǎo", viet: "Tốt, khỏe", emoji: "👍", example: "很好", examplePinyin: "hěn hǎo", exampleViet: "rất tốt" },
+                    { hanzi: "你们", pinyin: "nǐmen", viet: "Các bạn", emoji: "👥", example: "你们好", examplePinyin: "nǐmen hǎo", exampleViet: "chào các bạn" },
+                    { hanzi: "对不起", pinyin: "duìbuqǐ", viet: "Xin lỗi", emoji: "🙇", example: "对不起，我错了", examplePinyin: "duìbuqǐ, wǒ cuò le", exampleViet: "xin lỗi, tôi sai rồi" },
+                    { hanzi: "没关系", pinyin: "méiguānxi", viet: "Không sao", emoji: "🤗", example: "没关系", examplePinyin: "méiguānxi", exampleViet: "không có gì" }
+                ],
+                grammar: ["Câu chào hỏi", "Số đếm cơ bản"]
+            },
+            {
+                id: 2, title: "Bài 2: 谢谢你!", titleCn: "第二课：谢谢你！",
+                vocab: [
+                    { hanzi: "口", pinyin: "kǒu", viet: "miệng", emoji: "👄", example: "三口人", examplePinyin: "sān kǒu rén", exampleViet: "ba người" },
+                    { hanzi: "见", pinyin: "jiàn", viet: "nhìn, gặp", emoji: "👀", example: "再见", examplePinyin: "zàijiàn", exampleViet: "tạm biệt" },
+                    { hanzi: "山", pinyin: "shān", viet: "núi", emoji: "⛰️", example: "小山", examplePinyin: "xiǎo shān", exampleViet: "núi nhỏ" },
+                    { hanzi: "小", pinyin: "xiǎo", viet: "nhỏ", emoji: "🐤", example: "小猫", examplePinyin: "xiǎo māo", exampleViet: "mèo nhỏ" },
+                    { hanzi: "不", pinyin: "bù", viet: "không", emoji: "❌", example: "不好", examplePinyin: "bù hǎo", exampleViet: "không tốt" },
+                    { hanzi: "谢谢", pinyin: "xièxie", viet: "Cảm ơn", emoji: "🙏", example: "谢谢你", examplePinyin: "xièxie nǐ", exampleViet: "cảm ơn bạn" },
+                    { hanzi: "不客气", pinyin: "bù kèqì", viet: "Đừng khách sáo", emoji: "😊", example: "不客气", examplePinyin: "bù kèqì", exampleViet: "không có gì" },
+                    { hanzi: "再见", pinyin: "zàijiàn", viet: "Tạm biệt", emoji: "👋", example: "明天见", examplePinyin: "míngtiān jiàn", exampleViet: "gặp lại ngày mai" }
+                ],
+                grammar: ["Phủ định 不", "Câu cảm ơn"]
+            },
+            {
+                id: 3, title: "Bài 3: 你叫什么名字？", titleCn: "第三课：你叫什么名字？",
+                vocab: [
+                    { hanzi: "叫", pinyin: "jiào", viet: "Tên, gọi", emoji: "📢", example: "你叫什么", examplePinyin: "nǐ jiào shénme", exampleViet: "bạn tên là gì" },
+                    { hanzi: "什么", pinyin: "shénme", viet: "Gì", emoji: "❓", example: "什么东西", examplePinyin: "shénme dōngxi", exampleViet: "thứ gì" },
+                    { hanzi: "名字", pinyin: "míngzi", viet: "Tên", emoji: "📛", example: "我的名字", examplePinyin: "wǒ de míngzi", exampleViet: "tên của tôi" },
+                    { hanzi: "我", pinyin: "wǒ", viet: "Tôi", emoji: "🙋", example: "我是学生", examplePinyin: "wǒ shì xuéshēng", exampleViet: "tôi là học sinh" },
+                    { hanzi: "是", pinyin: "shì", viet: "Là", emoji: "✅", example: "我是老师", examplePinyin: "wǒ shì lǎoshī", exampleViet: "tôi là giáo viên" },
+                    { hanzi: "老师", pinyin: "lǎoshī", viet: "Giáo viên", emoji: "👩‍🏫", example: "李老师", examplePinyin: "Lǐ lǎoshī", exampleViet: "thầy Lý" },
+                    { hanzi: "吗", pinyin: "ma", viet: "trợ từ nghi vấn", emoji: "❔", example: "你好吗", examplePinyin: "nǐ hǎo ma", exampleViet: "bạn khỏe không" },
+                    { hanzi: "学生", pinyin: "xuéshēng", viet: "Học sinh", emoji: "🧑‍🎓", example: "好学生", examplePinyin: "hǎo xuéshēng", exampleViet: "học sinh ngoan" },
+                    { hanzi: "人", pinyin: "rén", viet: "Người", emoji: "🧑", example: "中国人", examplePinyin: "zhōngguó rén", exampleViet: "người Trung Quốc" },
+                    { hanzi: "中国", pinyin: "zhōngguó", viet: "Trung Quốc", emoji: "🇨🇳", example: "我去中国", examplePinyin: "wǒ qù zhōngguó", exampleViet: "tôi đi Trung Quốc" },
+                    { hanzi: "越南", pinyin: "yuènán", viet: "Việt Nam", emoji: "🇻🇳", example: "越南人", examplePinyin: "yuènán rén", exampleViet: "người Việt Nam" },
+                    { hanzi: "韩国", pinyin: "hánguó", viet: "Hàn Quốc", emoji: "🇰🇷", example: "韩国菜", examplePinyin: "hánguó cài", exampleViet: "món Hàn Quốc" },
+                    { hanzi: "日本", pinyin: "rìběn", viet: "Nhật Bản", emoji: "🇯🇵", example: "日语", examplePinyin: "rìyǔ", exampleViet: "tiếng Nhật" }
+                ],
+                grammar: ["Đại từ nghi vấn 什么", "Câu hỏi có 吗", "Câu chữ 是"]
+            },
+            {
+                id: 4, title: "Bài 4: 她是我的汉语老师", titleCn: "第四课：她是我的汉语老师",
+                vocab: [
+                    { hanzi: "她", pinyin: "tā", viet: "Cô ấy", emoji: "👩", example: "她是老师", examplePinyin: "tā shì lǎoshī", exampleViet: "cô ấy là giáo viên" },
+                    { hanzi: "他", pinyin: "tā", viet: "Anh ấy", emoji: "👨", example: "他是学生", examplePinyin: "tā shì xuéshēng", exampleViet: "anh ấy là học sinh" },
+                    { hanzi: "它", pinyin: "tā", viet: "Nó", emoji: "🐱", example: "它是猫", examplePinyin: "tā shì māo", exampleViet: "nó là mèo" },
+                    { hanzi: "谁", pinyin: "shuí", viet: "Ai", emoji: "🧐", example: "他是谁", examplePinyin: "tā shì shuí", exampleViet: "anh ấy là ai" },
+                    { hanzi: "的", pinyin: "de", viet: "của", emoji: "🔗", example: "我的书", examplePinyin: "wǒ de shū", exampleViet: "sách của tôi" },
+                    { hanzi: "汉语", pinyin: "hànyǔ", viet: "Tiếng Trung", emoji: "🀄", example: "学汉语", examplePinyin: "xué hànyǔ", exampleViet: "học tiếng Trung" },
+                    { hanzi: "哪", pinyin: "nǎ", viet: "Nào", emoji: "👉", example: "哪国人", examplePinyin: "nǎ guó rén", exampleViet: "người nước nào" },
+                    { hanzi: "国", pinyin: "guó", viet: "Quốc gia", emoji: "🌍", example: "美国", examplePinyin: "měiguó", exampleViet: "nước Mỹ" },
+                    { hanzi: "呢", pinyin: "ne", viet: "thì sao", emoji: "🤔", example: "你呢", examplePinyin: "nǐ ne", exampleViet: "còn bạn thì sao" },
+                    { hanzi: "同学", pinyin: "tóngxué", viet: "Bạn cùng lớp", emoji: "👫", example: "我的同学", examplePinyin: "wǒ de tóngxué", exampleViet: "bạn cùng lớp của tôi" },
+                    { hanzi: "朋友", pinyin: "péngyou", viet: "Bạn bè", emoji: "🤝", example: "好朋友", examplePinyin: "hǎo péngyou", exampleViet: "bạn thân" }
+                ],
+                grammar: ["Đại từ nghi vấn 谁/哪", "Trợ từ cấu trúc 的", "Trợ từ ngữ khí 呢"]
+            },
+            {
+                id: 5, title: "Bài 5: 她女儿今年二十岁", titleCn: "第五课：她女儿今年二十岁",
+                vocab: [
+                    { hanzi: "家", pinyin: "jiā", viet: "Nhà, gia đình", emoji: "🏠", example: "我家", examplePinyin: "wǒ jiā", exampleViet: "nhà tôi" },
+                    { hanzi: "有", pinyin: "yǒu", viet: "Có", emoji: "✨", example: "有书", examplePinyin: "yǒu shū", exampleViet: "có sách" },
+                    { hanzi: "女儿", pinyin: "nǚ'ér", viet: "Con gái", emoji: "👧", example: "我的女儿", examplePinyin: "wǒ de nǚ'ér", exampleViet: "con gái tôi" },
+                    { hanzi: "几", pinyin: "jǐ", viet: "Mấy", emoji: "🔢", example: "几岁", examplePinyin: "jǐ suì", exampleViet: "mấy tuổi" },
+                    { hanzi: "岁", pinyin: "suì", viet: "Tuổi", emoji: "🎂", example: "十岁", examplePinyin: "shí suì", exampleViet: "mười tuổi" },
+                    { hanzi: "了", pinyin: "le", viet: "rồi, đã", emoji: "⏰", example: "我来了", examplePinyin: "wǒ lái le", exampleViet: "tôi đến rồi" },
+                    { hanzi: "今年", pinyin: "jīnnián", viet: "Năm nay", emoji: "📅", example: "今年我二十岁", examplePinyin: "jīnnián wǒ èrshí suì", exampleViet: "năm nay tôi 20 tuổi" },
+                    { hanzi: "多", pinyin: "duō", viet: "Bao nhiêu", emoji: "📏", example: "多大", examplePinyin: "duō dà", exampleViet: "bao nhiêu tuổi" },
+                    { hanzi: "大", pinyin: "dà", viet: "Lớn", emoji: "🐘", example: "大人", examplePinyin: "dà rén", exampleViet: "người lớn" },
+                    { hanzi: "爸爸", pinyin: "bàba", viet: "Bố", emoji: "👨", example: "我爸爸", examplePinyin: "wǒ bàba", exampleViet: "bố tôi" },
+                    { hanzi: "妈妈", pinyin: "māma", viet: "Mẹ", emoji: "👩", example: "我妈妈", examplePinyin: "wǒ māma", exampleViet: "mẹ tôi" },
+                    { hanzi: "哥哥", pinyin: "gēge", viet: "Anh trai", emoji: "👦", example: "我哥哥", examplePinyin: "wǒ gēge", exampleViet: "anh trai tôi" },
+                    { hanzi: "姐姐", pinyin: "jiějie", viet: "Chị gái", emoji: "👩", example: "我姐姐", examplePinyin: "wǒ jiějie", exampleViet: "chị gái tôi" },
+                    { hanzi: "弟弟", pinyin: "dìdi", viet: "Em trai", emoji: "👦", example: "我弟弟", examplePinyin: "wǒ dìdi", exampleViet: "em trai tôi" },
+                    { hanzi: "妹妹", pinyin: "mèimei", viet: "Em gái", emoji: "👧", example: "我妹妹", examplePinyin: "wǒ mèimei", exampleViet: "em gái tôi" }
+                ],
+                grammar: ["Đại từ nghi vấn 几", "Số trong khoảng 100", "了 biểu thị sự thay đổi"]
+            },
+            {
+                id: 6, title: "Bài 6: 我会说汉语", titleCn: "第六课：我会说汉语",
+                vocab: [
+                    { hanzi: "会", pinyin: "huì", viet: "Biết, có thể", emoji: "💪", example: "会说汉语", examplePinyin: "huì shuō hànyǔ", exampleViet: "biết nói tiếng Trung" },
+                    { hanzi: "说", pinyin: "shuō", viet: "Nói", emoji: "💬", example: "说越南语", examplePinyin: "shuō yuènán yǔ", exampleViet: "nói tiếng Việt" },
+                    { hanzi: "菜", pinyin: "cài", viet: "Món ăn", emoji: "🍜", example: "中国菜", examplePinyin: "zhōngguó cài", exampleViet: "món Trung Quốc" },
+                    { hanzi: "很", pinyin: "hěn", viet: "Rất", emoji: "⭐", example: "很好吃", examplePinyin: "hěn hǎo chī", exampleViet: "rất ngon" },
+                    { hanzi: "好吃", pinyin: "hǎo chī", viet: "Ngon", emoji: "😋", example: "菜很好吃", examplePinyin: "cài hěn hǎo chī", exampleViet: "món ăn rất ngon" },
+                    { hanzi: "做", pinyin: "zuò", viet: "Làm, nấu", emoji: "👨‍🍳", example: "做饭", examplePinyin: "zuò fàn", exampleViet: "nấu cơm" },
+                    { hanzi: "写", pinyin: "xiě", viet: "Viết", emoji: "✍️", example: "写汉字", examplePinyin: "xiě hànzì", exampleViet: "viết chữ Hán" },
+                    { hanzi: "汉字", pinyin: "hànzì", viet: "Chữ Hán", emoji: "字", example: "学汉字", examplePinyin: "xué hànzì", exampleViet: "học chữ Hán" },
+                    { hanzi: "怎么", pinyin: "zěnme", viet: "Thế nào", emoji: "🤷", example: "怎么写", examplePinyin: "zěnme xiě", exampleViet: "viết thế nào" },
+                    { hanzi: "读", pinyin: "dú", viet: "Đọc", emoji: "📖", example: "读书", examplePinyin: "dú shū", exampleViet: "đọc sách" },
+                    { hanzi: "英语", pinyin: "yīngyǔ", viet: "Tiếng Anh", emoji: "🇬🇧", example: "学英语", examplePinyin: "xué yīngyǔ", exampleViet: "học tiếng Anh" },
+                    { hanzi: "越南语", pinyin: "yuènán yǔ", viet: "Tiếng Việt", emoji: "🇻🇳", example: "说越南语", examplePinyin: "shuō yuènán yǔ", exampleViet: "nói tiếng Việt" },
+                    { hanzi: "中文", pinyin: "zhōngwén", viet: "Tiếng Trung", emoji: "🇨🇳", example: "写中文", examplePinyin: "xiě zhōngwén", exampleViet: "viết tiếng Trung" }
+                ],
+                grammar: ["Động từ khuyết thiếu 会", "Câu vị ngữ tính từ", "Đại từ nghi vấn 怎么"]
+            },
+            {
+                id: 7, title: "Bài 7: 今天几号", titleCn: "第七课：今天几号",
+                vocab: [
+                    { hanzi: "请", pinyin: "qǐng", viet: "Mời", emoji: "🙏", example: "请问", examplePinyin: "qǐngwèn", exampleViet: "xin hỏi" },
+                    { hanzi: "问", pinyin: "wèn", viet: "Hỏi", emoji: "❓", example: "问老师", examplePinyin: "wèn lǎoshī", exampleViet: "hỏi giáo viên" },
+                    { hanzi: "今天", pinyin: "jīntiān", viet: "Hôm nay", emoji: "📆", example: "今天星期一", examplePinyin: "jīntiān xīngqīyī", exampleViet: "hôm nay thứ hai" },
+                    { hanzi: "号", pinyin: "hào", viet: "Ngày", emoji: "📅", example: "二号", examplePinyin: "èr hào", exampleViet: "ngày 2" },
+                    { hanzi: "月", pinyin: "yuè", viet: "Tháng", emoji: "🌙", example: "八月", examplePinyin: "bā yuè", exampleViet: "tháng tám" },
+                    { hanzi: "星期", pinyin: "xīngqī", viet: "Tuần, thứ", emoji: "📅", example: "星期一", examplePinyin: "xīngqīyī", exampleViet: "thứ hai" },
+                    { hanzi: "昨天", pinyin: "zuótiān", viet: "Hôm qua", emoji: "⏪", example: "昨天我去学校", examplePinyin: "zuótiān wǒ qù xuéxiào", exampleViet: "hôm qua tôi đi trường" },
+                    { hanzi: "明天", pinyin: "míngtiān", viet: "Ngày mai", emoji: "⏩", example: "明天见", examplePinyin: "míngtiān jiàn", exampleViet: "gặp lại ngày mai" },
+                    { hanzi: "去", pinyin: "qù", viet: "Đi", emoji: "🚶", example: "去学校", examplePinyin: "qù xuéxiào", exampleViet: "đi trường" },
+                    { hanzi: "学校", pinyin: "xuéxiào", viet: "Trường học", emoji: "🏫", example: "我的学校", examplePinyin: "wǒ de xuéxiào", exampleViet: "trường của tôi" },
+                    { hanzi: "看", pinyin: "kàn", viet: "Xem, nhìn", emoji: "👀", example: "看书", examplePinyin: "kàn shū", exampleViet: "đọc sách" },
+                    { hanzi: "书", pinyin: "shū", viet: "Sách", emoji: "📚", example: "一本书", examplePinyin: "yì běn shū", exampleViet: "một quyển sách" },
+                    { hanzi: "周末", pinyin: "zhōumò", viet: "Cuối tuần", emoji: "🎉", example: "周末休息", examplePinyin: "zhōumò xiūxi", exampleViet: "nghỉ cuối tuần" }
+                ],
+                grammar: ["Cách diễn đạt ngày tháng", "Câu vị ngữ danh từ", "Câu liên động 去+địa điểm+做+ việc"]
+            },
+            {
+                id: 8, title: "Bài 8: 我想喝茶", titleCn: "第八课：我想喝茶",
+                vocab: [
+                    { hanzi: "想", pinyin: "xiǎng", viet: "Muốn, nhớ", emoji: "🤔", example: "想喝茶", examplePinyin: "xiǎng hē chá", exampleViet: "muốn uống trà" },
+                    { hanzi: "喝", pinyin: "hē", viet: "Uống", emoji: "🥤", example: "喝水", examplePinyin: "hē shuǐ", exampleViet: "uống nước" },
+                    { hanzi: "茶", pinyin: "chá", viet: "Trà", emoji: "🍵", example: "中国茶", examplePinyin: "zhōngguó chá", exampleViet: "trà Trung Quốc" },
+                    { hanzi: "吃", pinyin: "chī", viet: "Ăn", emoji: "🍽️", example: "吃饭", examplePinyin: "chī fàn", exampleViet: "ăn cơm" },
+                    { hanzi: "米饭", pinyin: "mǐfàn", viet: "Cơm", emoji: "🍚", example: "吃米饭", examplePinyin: "chī mǐfàn", exampleViet: "ăn cơm" },
+                    { hanzi: "下午", pinyin: "xiàwǔ", viet: "Buổi chiều", emoji: "🌆", example: "下午去商店", examplePinyin: "xiàwǔ qù shāngdiàn", exampleViet: "chiều đi cửa hàng" },
+                    { hanzi: "商店", pinyin: "shāngdiàn", viet: "Cửa hàng", emoji: "🏪", example: "去商店", examplePinyin: "qù shāngdiàn", exampleViet: "đi cửa hàng" },
+                    { hanzi: "买", pinyin: "mǎi", viet: "Mua", emoji: "🛒", example: "买衣服", examplePinyin: "mǎi yīfu", exampleViet: "mua quần áo" },
+                    { hanzi: "个", pinyin: "gè", viet: "Cái, chiếc", emoji: "⚪", example: "一个人", examplePinyin: "yí gè rén", exampleViet: "một người" },
+                    { hanzi: "杯子", pinyin: "bēizi", viet: "Ly, cốc", emoji: "🥛", example: "一个杯子", examplePinyin: "yí gè bēizi", exampleViet: "một cái ly" },
+                    { hanzi: "这", pinyin: "zhè", viet: "Này", emoji: "👉", example: "这个人", examplePinyin: "zhè ge rén", exampleViet: "người này" },
+                    { hanzi: "多少", pinyin: "duōshao", viet: "Bao nhiêu", emoji: "🔢", example: "多少钱", examplePinyin: "duōshao qián", exampleViet: "bao nhiêu tiền" },
+                    { hanzi: "钱", pinyin: "qián", viet: "Tiền", emoji: "💰", example: "有钱", examplePinyin: "yǒu qián", exampleViet: "có tiền" },
+                    { hanzi: "块", pinyin: "kuài", viet: "Đồng tiền", emoji: "💴", example: "五块钱", examplePinyin: "wǔ kuài qián", exampleViet: "năm đồng" },
+                    { hanzi: "那", pinyin: "nà", viet: "Đó", emoji: "👈", example: "那个杯子", examplePinyin: "nà ge bēizi", exampleViet: "cái ly đó" }
+                ],
+                grammar: ["Động từ khuyết thiếu 想", "Đại từ nghi vấn 多少", "Lượng từ 个/口", "Cách nói số tiền"]
+            },
+            {
+                id: 9, title: "Bài 9: 你儿子在哪儿工作", titleCn: "第九课：你儿子在哪儿工作",
+                vocab: [
+                    { hanzi: "猫", pinyin: "māo", viet: "Mèo", emoji: "🐱", example: "小猫", examplePinyin: "xiǎo māo", exampleViet: "mèo nhỏ" },
+                    { hanzi: "在", pinyin: "zài", viet: "Ở, đang", emoji: "📍", example: "在家", examplePinyin: "zài jiā", exampleViet: "ở nhà" },
+                    { hanzi: "那儿", pinyin: "nàr", viet: "Chỗ đó", emoji: "📍", example: "在那儿", examplePinyin: "zài nàr", exampleViet: "ở đó" },
+                    { hanzi: "狗", pinyin: "gǒu", viet: "Chó", emoji: "🐶", example: "小狗", examplePinyin: "xiǎo gǒu", exampleViet: "chó nhỏ" },
+                    { hanzi: "椅子", pinyin: "yǐzi", viet: "Ghế", emoji: "🪑", example: "一把椅子", examplePinyin: "yì bǎ yǐzi", exampleViet: "một chiếc ghế" },
+                    { hanzi: "下面", pinyin: "xiàmiàn", viet: "Phía dưới", emoji: "⬇️", example: "桌子下面", examplePinyin: "zhuōzi xiàmiàn", exampleViet: "dưới bàn" },
+                    { hanzi: "哪儿", pinyin: "nǎr", viet: "Ở đâu", emoji: "❓", example: "你在哪儿", examplePinyin: "nǐ zài nǎr", exampleViet: "bạn ở đâu" },
+                    { hanzi: "工作", pinyin: "gōngzuò", viet: "Làm việc", emoji: "💼", example: "在医院工作", examplePinyin: "zài yīyuàn gōngzuò", exampleViet: "làm việc ở bệnh viện" },
+                    { hanzi: "儿子", pinyin: "érzi", viet: "Con trai", emoji: "👦", example: "我的儿子", examplePinyin: "wǒ de érzi", exampleViet: "con trai tôi" },
+                    { hanzi: "医院", pinyin: "yīyuàn", viet: "Bệnh viện", emoji: "🏥", example: "去医院", examplePinyin: "qù yīyuàn", exampleViet: "đi bệnh viện" },
+                    { hanzi: "医生", pinyin: "yīshēng", viet: "Bác sĩ", emoji: "👨‍⚕️", example: "他是医生", examplePinyin: "tā shì yīshēng", exampleViet: "anh ấy là bác sĩ" }
+                ],
+                grammar: ["Động từ 在", "Đại từ nghi vấn 哪儿", "Giới từ 在", "Trợ từ nghi vấn 呢 (2)"]
+            },
+            {
+                id: 10, title: "Bài 10: 我能坐这儿吗？", titleCn: "第十课：我能坐这儿吗？",
+                vocab: [
+                    { hanzi: "桌子", pinyin: "zhuōzi", viet: "Bàn", emoji: "🪑", example: "一张桌子", examplePinyin: "yì zhāng zhuōzi", exampleViet: "một cái bàn" },
+                    { hanzi: "上", pinyin: "shàng", viet: "Trên", emoji: "⬆️", example: "桌子上", examplePinyin: "zhuōzi shàng", exampleViet: "trên bàn" },
+                    { hanzi: "电脑", pinyin: "diànnǎo", viet: "Máy tính", emoji: "💻", example: "我的电脑", examplePinyin: "wǒ de diànnǎo", exampleViet: "máy tính của tôi" },
+                    { hanzi: "和", pinyin: "hé", viet: "Và", emoji: "➕", example: "我和你", examplePinyin: "wǒ hé nǐ", exampleViet: "tôi và bạn" },
+                    { hanzi: "本", pinyin: "běn", viet: "Quyển, cuốn", emoji: "📚", example: "一本书", examplePinyin: "yì běn shū", exampleViet: "một quyển sách" },
+                    { hanzi: "里", pinyin: "lǐ", viet: "Trong", emoji: "📦", example: "房间里", examplePinyin: "fángjiān lǐ", exampleViet: "trong phòng" },
+                    { hanzi: "前面", pinyin: "qiánmiàn", viet: "Phía trước", emoji: "⏩", example: "房子前面", examplePinyin: "fángzi qiánmiàn", exampleViet: "phía trước nhà" },
+                    { hanzi: "后面", pinyin: "hòumiàn", viet: "Phía sau", emoji: "⏪", example: "学校后面", examplePinyin: "xuéxiào hòumiàn", exampleViet: "phía sau trường" },
+                    { hanzi: "这儿", pinyin: "zhèr", viet: "Ở đây", emoji: "📍", example: "坐这儿", examplePinyin: "zuò zhèr", exampleViet: "ngồi đây" },
+                    { hanzi: "没有", pinyin: "méiyǒu", viet: "Không có", emoji: "❌", example: "没有钱", examplePinyin: "méiyǒu qián", exampleViet: "không có tiền" },
+                    { hanzi: "能", pinyin: "néng", viet: "Có thể", emoji: "✅", example: "能说汉语", examplePinyin: "néng shuō hànyǔ", exampleViet: "có thể nói tiếng Trung" },
+                    { hanzi: "坐", pinyin: "zuò", viet: "Ngồi", emoji: "🪑", example: "坐下", examplePinyin: "zuò xià", exampleViet: "ngồi xuống" }
+                ],
+                grammar: ["Câu có biểu thị sự tồn tại", "Liên từ 和", "Động từ khuyết thiếu 能", "Câu mệnh lệnh dùng 请"]
+            },
+            {
+                id: 11, title: "Bài 11: 现在几点", titleCn: "第十一课：现在几点",
+                vocab: [
+                    { hanzi: "现在", pinyin: "xiànzài", viet: "Bây giờ", emoji: "⏰", example: "现在几点", examplePinyin: "xiànzài jǐ diǎn", exampleViet: "bây giờ mấy giờ" },
+                    { hanzi: "点", pinyin: "diǎn", viet: "Giờ", emoji: "🕐", example: "八点", examplePinyin: "bā diǎn", exampleViet: "tám giờ" },
+                    { hanzi: "分", pinyin: "fēn", viet: "Phút", emoji: "⏱️", example: "十分", examplePinyin: "shí fēn", exampleViet: "mười phút" },
+                    { hanzi: "中午", pinyin: "zhōngwǔ", viet: "Buổi trưa", emoji: "☀️", example: "中午吃饭", examplePinyin: "zhōngwǔ chī fàn", exampleViet: "trưa ăn cơm" },
+                    { hanzi: "时候", pinyin: "shíhou", viet: "Lúc, khi", emoji: "⏳", example: "什么时候", examplePinyin: "shénme shíhou", exampleViet: "khi nào" },
+                    { hanzi: "回", pinyin: "huí", viet: "Về", emoji: "🏠", example: "回家", examplePinyin: "huí jiā", exampleViet: "về nhà" },
+                    { hanzi: "我们", pinyin: "wǒmen", viet: "Chúng ta", emoji: "👥", example: "我们去学校", examplePinyin: "wǒmen qù xuéxiào", exampleViet: "chúng ta đi trường" },
+                    { hanzi: "电影", pinyin: "diànyǐng", viet: "Phim", emoji: "🎬", example: "看电影", examplePinyin: "kàn diànyǐng", exampleViet: "xem phim" },
+                    { hanzi: "住", pinyin: "zhù", viet: "Ở (trú)", emoji: "🏡", example: "住北京", examplePinyin: "zhù Běijīng", exampleViet: "ở Bắc Kinh" },
+                    { hanzi: "前", pinyin: "qián", viet: "Trước", emoji: "⏪", example: "三天前", examplePinyin: "sān tiān qián", exampleViet: "ba ngày trước" },
+                    { hanzi: "北京", pinyin: "běijīng", viet: "Bắc Kinh", emoji: "🏯", example: "去北京", examplePinyin: "qù běijīng", exampleViet: "đi Bắc Kinh" },
+                    { hanzi: "上海", pinyin: "shànghǎi", viet: "Thượng Hải", emoji: "🌆", example: "在上海工作", examplePinyin: "zài shànghǎi gōngzuò", exampleViet: "làm việc ở Thượng Hải" }
+                ],
+                grammar: ["Cách diễn đạt thời gian", "Danh từ thời gian làm trạng ngữ", "Danh từ 前"]
+            },
+            {
+                id: 12, title: "Bài 12: 明天天气怎么样？", titleCn: "第十二课：明天天气怎么样？",
+                vocab: [
+                    { hanzi: "天气", pinyin: "tiānqì", viet: "Thời tiết", emoji: "🌤️", example: "今天天气很好", examplePinyin: "jīntiān tiānqì hěn hǎo", exampleViet: "thời tiết hôm nay rất tốt" },
+                    { hanzi: "怎么样", pinyin: "zěnmeyàng", viet: "Thế nào", emoji: "🤔", example: "你怎么样", examplePinyin: "nǐ zěnmeyàng", exampleViet: "bạn thế nào" },
+                    { hanzi: "太", pinyin: "tài", viet: "Quá", emoji: "❗", example: "太热了", examplePinyin: "tài rè le", exampleViet: "nóng quá" },
+                    { hanzi: "热", pinyin: "rè", viet: "Nóng", emoji: "🔥", example: "今天很热", examplePinyin: "jīntiān hěn rè", exampleViet: "hôm nay rất nóng" },
+                    { hanzi: "冷", pinyin: "lěng", viet: "Lạnh", emoji: "❄️", example: "冬天很冷", examplePinyin: "dōngtiān hěn lěng", exampleViet: "mùa đông rất lạnh" },
+                    { hanzi: "下雨", pinyin: "xià yǔ", viet: "Trời mưa", emoji: "🌧️", example: "下雨了", examplePinyin: "xià yǔ le", exampleViet: "trời mưa rồi" },
+                    { hanzi: "来", pinyin: "lái", viet: "Đến", emoji: "🚶", example: "我来了", examplePinyin: "wǒ lái le", exampleViet: "tôi đến rồi" },
+                    { hanzi: "身体", pinyin: "shēntǐ", viet: "Sức khỏe", emoji: "💪", example: "身体好", examplePinyin: "shēntǐ hǎo", exampleViet: "sức khỏe tốt" },
+                    { hanzi: "爱", pinyin: "ài", viet: "Yêu, thích", emoji: "❤️", example: "爱吃水果", examplePinyin: "ài chī shuǐguǒ", exampleViet: "thích ăn trái cây" },
+                    { hanzi: "水果", pinyin: "shuǐguǒ", viet: "Trái cây", emoji: "🍎", example: "吃水果", examplePinyin: "chī shuǐguǒ", exampleViet: "ăn trái cây" },
+                    { hanzi: "水", pinyin: "shuǐ", viet: "Nước", emoji: "💧", example: "喝水", examplePinyin: "hē shuǐ", exampleViet: "uống nước" }
+                ],
+                grammar: ["Đại từ nghi vấn 怎么样", "Câu vị ngữ chủ vị", "Phó từ mức độ 太", "Động từ khuyết thiếu 会"]
+            },
+            {
+                id: 13, title: "Bài 13: 他在学做中国菜呢", titleCn: "第十三课：他在学做中国菜呢",
+                vocab: [
+                    { hanzi: "喂", pinyin: "wèi", viet: "Alo", emoji: "📞", example: "喂，你好", examplePinyin: "wèi, nǐ hǎo", exampleViet: "alo, xin chào" },
+                    { hanzi: "也", pinyin: "yě", viet: "Cũng", emoji: "➕", example: "我也去", examplePinyin: "wǒ yě qù", exampleViet: "tôi cũng đi" },
+                    { hanzi: "学习", pinyin: "xuéxí", viet: "Học tập", emoji: "📚", example: "学习汉语", examplePinyin: "xuéxí hànyǔ", exampleViet: "học tiếng Trung" },
+                    { hanzi: "上午", pinyin: "shàngwǔ", viet: "Buổi sáng", emoji: "🌅", example: "上午上课", examplePinyin: "shàngwǔ shàngkè", exampleViet: "sáng đi học" },
+                    { hanzi: "睡觉", pinyin: "shuìjiào", viet: "Ngủ", emoji: "😴", example: "我睡觉了", examplePinyin: "wǒ shuìjiào le", exampleViet: "tôi ngủ rồi" },
+                    { hanzi: "电视", pinyin: "diànshì", viet: "Tivi", emoji: "📺", example: "看电视", examplePinyin: "kàn diànshì", exampleViet: "xem tivi" },
+                    { hanzi: "喜欢", pinyin: "xǐhuɑn", viet: "Thích", emoji: "💕", example: "喜欢看书", examplePinyin: "xǐhuɑn kàn shū", exampleViet: "thích đọc sách" },
+                    { hanzi: "给", pinyin: "gěi", viet: "Cho", emoji: "🎁", example: "给你钱", examplePinyin: "gěi nǐ qián", exampleViet: "cho bạn tiền" },
+                    { hanzi: "打电话", pinyin: "dǎ diànhuà", viet: "Gọi điện", emoji: "📱", example: "给妈妈打电话", examplePinyin: "gěi māma dǎ diànhuà", exampleViet: "gọi điện cho mẹ" },
+                    { hanzi: "吧", pinyin: "ba", viet: "Nhé, đi", emoji: "💬", example: "我们走吧", examplePinyin: "wǒmen zǒu ba", exampleViet: "chúng ta đi thôi" }
+                ],
+                grammar: ["Thán từ 喂", "Cấu trúc 在…呢 diễn tả hành động đang diễn ra", "Trợ từ ngữ khí 吧"]
+            },
+            {
+                id: 14, title: "Bài 14: 她买了不少衣服", titleCn: "第十四课：她买了不少衣服",
+                vocab: [
+                    { hanzi: "东西", pinyin: "dōngxi", viet: "Đồ vật", emoji: "📦", example: "买东西", examplePinyin: "mǎi dōngxi", exampleViet: "mua đồ" },
+                    { hanzi: "一点儿", pinyin: "yīdiǎnr", viet: "Một ít", emoji: "🤏", example: "吃一点儿", examplePinyin: "chī yīdiǎnr", exampleViet: "ăn một ít" },
+                    { hanzi: "苹果", pinyin: "píngguǒ", viet: "Táo", emoji: "🍎", example: "吃苹果", examplePinyin: "chī píngguǒ", exampleViet: "ăn táo" },
+                    { hanzi: "看见", pinyin: "kànjiàn", viet: "Nhìn thấy", emoji: "👀", example: "看见你了", examplePinyin: "kànjiàn nǐ le", exampleViet: "nhìn thấy bạn rồi" },
+                    { hanzi: "先生", pinyin: "xiānsheng", viet: "Ông, anh", emoji: "🤵", example: "李先生", examplePinyin: "Lǐ xiānsheng", exampleViet: "ông Lý" },
+                    { hanzi: "开", pinyin: "kāi", viet: "Mở, lái", emoji: "🚗", example: "开车", examplePinyin: "kāi chē", exampleViet: "lái xe" },
+                    { hanzi: "车", pinyin: "chē", viet: "Xe", emoji: "🚗", example: "坐车", examplePinyin: "zuò chē", exampleViet: "ngồi xe" },
+                    { hanzi: "回来", pinyin: "huílái", viet: "Trở về", emoji: "🏠", example: "我回来了", examplePinyin: "wǒ huílái le", exampleViet: "tôi về rồi" },
+                    { hanzi: "分钟", pinyin: "fēnzhōng", viet: "Phút", emoji: "⏱️", example: "十分钟", examplePinyin: "shí fēnzhōng", exampleViet: "mười phút" },
+                    { hanzi: "后", pinyin: "hòu", viet: "Sau", emoji: "⏩", example: "三天后", examplePinyin: "sān tiān hòu", exampleViet: "ba ngày sau" },
+                    { hanzi: "衣服", pinyin: "yīfu", viet: "Quần áo", emoji: "👕", example: "买衣服", examplePinyin: "mǎi yīfu", exampleViet: "mua quần áo" },
+                    { hanzi: "漂亮", pinyin: "piàoliang", viet: "Đẹp", emoji: "✨", example: "很漂亮", examplePinyin: "hěn piàoliang", exampleViet: "rất đẹp" },
+                    { hanzi: "少", pinyin: "shǎo", viet: "Ít", emoji: "📉", example: "很少", examplePinyin: "hěn shǎo", exampleViet: "rất ít" },
+                    { hanzi: "这些", pinyin: "zhèxiē", viet: "Những này", emoji: "📦", example: "这些东西", examplePinyin: "zhèxiē dōngxi", exampleViet: "những thứ này" },
+                    { hanzi: "都", pinyin: "dōu", viet: "Đều", emoji: "✅", example: "都好", examplePinyin: "dōu hǎo", exampleViet: "đều tốt" }
+                ],
+                grammar: ["了 biểu thị sự hoàn thành", "Danh từ 后", "Trợ từ ngữ khí 啊", "Phó từ 都"]
+            },
+            {
+                id: 15, title: "Bài 15: 我是坐飞机来的", titleCn: "第十五课：我是坐飞机来的",
+                vocab: [
+                    { hanzi: "认识", pinyin: "rènshi", viet: "Quen biết", emoji: "🤝", example: "认识你很高兴", examplePinyin: "rènshi nǐ hěn gāoxìng", exampleViet: "rất vui được gặp bạn" },
+                    { hanzi: "年", pinyin: "nián", viet: "Năm", emoji: "📅", example: "今年", examplePinyin: "jīnnián", exampleViet: "năm nay" },
+                    { hanzi: "大学", pinyin: "dàxué", viet: "Đại học", emoji: "🎓", example: "上大学", examplePinyin: "shàng dàxué", exampleViet: "học đại học" },
+                    { hanzi: "饭店", pinyin: "fàndiàn", viet: "Nhà hàng, khách sạn", emoji: "🏨", example: "去饭店", examplePinyin: "qù fàndiàn", exampleViet: "đi nhà hàng" },
+                    { hanzi: "出租车", pinyin: "chūzū chē", viet: "Xe taxi", emoji: "🚕", example: "坐出租车", examplePinyin: "zuò chūzū chē", exampleViet: "đi taxi" },
+                    { hanzi: "一起", pinyin: "yīqǐ", viet: "Cùng nhau", emoji: "👫", example: "一起去", examplePinyin: "yīqǐ qù", exampleViet: "cùng nhau đi" },
+                    { hanzi: "高兴", pinyin: "gāoxìng", viet: "Vui vẻ", emoji: "😊", example: "很高兴", examplePinyin: "hěn gāoxìng", exampleViet: "rất vui" },
+                    { hanzi: "听", pinyin: "tīng", viet: "Nghe", emoji: "👂", example: "听音乐", examplePinyin: "tīng yīnyuè", exampleViet: "nghe nhạc" },
+                    { hanzi: "飞机", pinyin: "fēijī", viet: "Máy bay", emoji: "✈️", example: "坐飞机", examplePinyin: "zuò fēijī", exampleViet: "đi máy bay" }
+                ],
+                grammar: ["Cấu trúc 是…的 nhấn mạnh thời gian/địa điểm/cách thức", "Cách diễn đạt ngày tháng đầy đủ"]
+            }
+        ];
+
+        // ===================== 全局状态 =====================
+        let currentCourse = courses[0];
+        let currentWordIndex = 0;
+        let currentHanziWriter = null;
+        let currentExerciseType = 'vocab';
+        let currentSkill = 'listen';
+        let quizQuestions = [];
+        let currentQuizIndex = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let isMusicOn = false;
+        let wrongBook = JSON.parse(localStorage.getItem('wrongBook') || '[]');
+        let studyStats = JSON.parse(localStorage.getItem('studyStats') || '{"words":0,"exercises":0,"correct":0,"total":0,"gameHighScore":0}');
+        let movieTimer = null;
+        let currentMovieScene = 0;
+
+        // ===================== 初始化 =====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavigation();
+            renderCourseList();
+            initWordCard();
+            initHanziList();
+            initMusic();
+            updateStats();
+            renderWrongList();
+            initMovie();
+        });
+
+        // ===================== 页面导航 =====================
+        function initNavigation() {
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const page = btn.dataset.page;
+                    switchPage(page);
+                });
+            });
+        }
+
+        function switchPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(`page-${pageName}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.page === pageName) {
+                    btn.classList.add('nav-active');
+                    btn.classList.remove('text-gray-600', 'hover:bg-white/60');
+                } else {
+                    btn.classList.remove('nav-active');
+                    btn.classList.add('text-gray-600', 'hover:bg-white/60');
+                }
+            });
+
+            if (pageName === 'hanzi') {
+                setTimeout(() => initHanziWriter(currentCourse.vocab[0].hanzi), 100);
+            }
+            if (pageName === 'teacher') {
+                updateTeacherDashboard();
+            }
+            if (pageName === 'movie') {
+                updateMovieVocab();
+            }
+        }
+
+        // ===================== 首页课程列表 =====================
+        function renderCourseList() {
+            const container = document.getElementById('courseList');
+            container.innerHTML = courses.map(course => `
+                <div class="glass-card rounded-2xl p-5 cursor-pointer" onclick="selectCourse(${course.id})">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-4xl">📘</span>
+                        <span class="text-xs bg-violet-100 text-violet-700 px-2.5 py-1 rounded-full font-medium">HSK1 Bài ${course.id}</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg">${course.title}</h3>
+                    <p class="text-sm text-gray-500 mb-4">${course.titleCn}</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-400">${course.vocab.length} từ vựng</span>
+                        <span class="text-violet-600 font-medium">Học ngay →</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectCourse(id) {
+            currentCourse = courses.find(c => c.id === id);
+            currentWordIndex = 0;
+            updateWordCard();
+            updateHanziList();
+            switchPage('vocab');
+        }
+
+        // ===================== 单词学习模块 =====================
+        function initWordCard() {
+            const card = document.getElementById('wordCard');
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('button')) return;
+                card.classList.toggle('flipped');
+            });
+            
+            document.getElementById('prevWord').addEventListener('click', prevWord);
+            document.getElementById('nextWord').addEventListener('click', nextWord);
+            document.getElementById('playWordBtn').addEventListener('click', playCurrentWord);
+        }
+
+        function updateWordCard() {
+            const word = currentCourse.vocab[currentWordIndex];
+            document.getElementById('word-hanzi').textContent = word.hanzi;
+            document.getElementById('word-pinyin').textContent = word.pinyin;
+            document.getElementById('word-emoji').textContent = word.emoji;
+            document.getElementById('word-viet').textContent = word.viet;
+            document.getElementById('word-example').textContent = word.example;
+            document.getElementById('word-example-pinyin').textContent = word.examplePinyin;
+            document.getElementById('word-example-viet').textContent = word.exampleViet;
+            document.getElementById('wordProgress').textContent = `${currentWordIndex + 1} / ${currentCourse.vocab.length}`;
+            document.getElementById('vocab-title').textContent = currentCourse.title;
+            
+            document.getElementById('wordCard').classList.remove('flipped');
+            
+            const endBtns = document.getElementById('vocabEndButtons');
+            const controlBtns = document.querySelector('#page-vocab .flex.items-center.justify-between.mt-8');
+            
+            if (currentWordIndex === currentCourse.vocab.length - 1) {
+                controlBtns.classList.add('hidden');
+                endBtns.classList.remove('hidden');
+                studyStats.words = Math.max(studyStats.words, currentCourse.vocab.length);
+                saveStats();
+                showEncourage('🎉', 'Hoàn thành từ vựng!', 'Bạn đã học xong tất cả từ vựng bài này!');
+            } else {
+                controlBtns.classList.remove('hidden');
+                endBtns.classList.add('hidden');
+            }
+        }
+
+        function prevWord() {
+            if (currentWordIndex > 0) {
+                currentWordIndex--;
+                updateWordCard();
+            }
+        }
+
+        function nextWord() {
+            if (currentWordIndex < currentCourse.vocab.length - 1) {
+                currentWordIndex++;
+                updateWordCard();
+            }
+        }
+
+        function playCurrentWord() {
+            speakChinese(currentCourse.vocab[currentWordIndex].hanzi);
+        }
+
+        // ===================== 语音合成 =====================
+        function speakChinese(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.8;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // ===================== 汉字笔顺模块 =====================
+        function updateHanziList() {
+            const container = document.getElementById('hanziList');
+            container.innerHTML = currentCourse.vocab.map((word, index) => `
+                <button onclick="selectHanzi(${index})" class="hanzi-btn w-12 h-12 rounded-xl text-xl font-medium transition-all ${index === 0 ? 'bg-violet-100 text-violet-700 shadow-sm' : 'bg-white/60 text-gray-700 hover:bg-violet-50'}">
+                    ${word.hanzi.charAt(0)}
+                </button>
+            `).join('');
+        }
+
+        function initHanziList() {
+            updateHanziList();
+        }
+
+        function selectHanzi(index) {
+            const word = currentCourse.vocab[index];
+            const char = word.hanzi.charAt(0);
+            
+            document.querySelectorAll('.hanzi-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('bg-violet-100', 'text-violet-700', 'shadow-sm');
+                    btn.classList.remove('bg-white/60', 'text-gray-700', 'hover:bg-violet-50');
+                } else {
+                    btn.classList.remove('bg-violet-100', 'text-violet-700', 'shadow-sm');
+                    btn.classList.add('bg-white/60', 'text-gray-700', 'hover:bg-violet-50');
+                }
+            });
+            
+            document.getElementById('hanzi-pinyin').textContent = word.pinyin;
+            document.getElementById('hanzi-explain').innerHTML = `
+                "<strong>${char}</strong>" đọc là <strong>${word.pinyin}</strong>, nghĩa là <strong>${word.viet}</strong>.<br>
+                汉字“${char}”读作 ${word.pinyin}，意思是 ${word.viet}。
+            `;
+            
+            initHanziWriter(char);
+        }
+
+        function initHanziWriter(char) {
+            const target = document.getElementById('hanzi-target');
+            target.innerHTML = '';
+            
+            currentHanziWriter = HanziWriter.create('hanzi-target', char, {
+                width: 256,
+                height: 256,
+                padding: 10,
+                strokeAnimationSpeed: 1,
+                delayBetweenStrokes: 200,
+                strokeColor: '#7c3aed',
+                radicalColor: '#ec4899',
+                outlineColor: '#e5e7eb',
+                drawingColor: '#10b981'
+            });
+            
+            document.getElementById('animateBtn').onclick = () => {
+                currentHanziWriter.animateCharacter();
+            };
+            
+            document.getElementById('quizBtn').onclick = () => {
+                currentHanziWriter.quiz({
+                    onComplete: () => {
+                        showEncourage('✍️', 'Viết đúng rồi!', 'Bạn viết chữ này rất chuẩn!');
+                    }
+                });
+            };
+            
+            document.getElementById('resetBtn').onclick = () => {
+                currentHanziWriter.showCharacter();
+            };
+        }
+
+        // ===================== 练习中心模块 =====================
+        function selectExerciseType(type) {
+            currentExerciseType = type;
+        }
+
+        function startSkillExercise(skill) {
+            currentSkill = skill;
+            generateQuestions();
+            currentQuizIndex = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            
+            document.getElementById('exerciseTypeSelect').classList.add('hidden');
+            document.getElementById('quizArea').classList.remove('hidden');
+            document.getElementById('exerciseResult').classList.add('hidden');
+            document.querySelector('#quizArea .glass-card').classList.remove('hidden');
+            
+            renderQuestion();
+        }
+
+        function generateQuestions() {
+            quizQuestions = [];
+            const vocab = currentCourse.vocab;
+            
+            for (let i = 0; i < 20; i++) {
+                const randomWord = vocab[Math.floor(Math.random() * vocab.length)];
+                const otherWords = vocab.filter(w => w.hanzi !== randomWord.hanzi);
+                
+                if (currentSkill === 'listen') {
+                    const options = [randomWord.viet];
+                    while (options.length < 4) {
+                        const opt = otherWords[Math.floor(Math.random() * otherWords.length)].viet;
+                        if (!options.includes(opt)) options.push(opt);
+                    }
+                    options.sort(() => Math.random() - 0.5);
+                    quizQuestions.push({
+                        type: 'listen',
+                        question: 'Nghe và chọn nghĩa đúng tiếng Việt',
+                        questionCn: '听发音，选择正确的越南语意思',
+                        word: randomWord,
+                        options: options,
+                        answer: randomWord.viet
+                    });
+                }
+                else if (currentSkill === 'read') {
+                    const options = [randomWord.viet];
+                    while (options.length < 4) {
+                        const opt = otherWords[Math.floor(Math.random() * otherWords.length)].viet;
+                        if (!options.includes(opt)) options.push(opt);
+                    }
+                    options.sort(() => Math.random() - 0.5);
+                    quizQuestions.push({
+                        type: 'read',
+                        question: `${randomWord.hanzi} (${randomWord.pinyin})`,
+                        questionCn: '选择正确的越南语意思',
+                        options: options,
+                        answer: randomWord.viet
+                    });
+                }
+                else if (currentSkill === 'write') {
+                    quizQuestions.push({
+                        type: 'write',
+                        question: `Viết Hán tự của từ: ${randomWord.viet}`,
+                        questionCn: `写出对应的汉字：${randomWord.viet}`,
+                        answer: randomWord.hanzi,
+                        pinyin: randomWord.pinyin
+                    });
+                }
+                else if (currentSkill === 'speak') {
+                    quizQuestions.push({
+                        type: 'speak',
+                        question: `Đọc theo từ này: ${randomWord.hanzi}`,
+                        questionCn: `跟读这个词：${randomWord.hanzi}`,
+                        pinyin: randomWord.pinyin,
+                        answer: randomWord.hanzi
+                    });
+                }
+            }
+        }
+
+        function renderQuestion() {
+            const q = quizQuestions[currentQuizIndex];
+            const progress = ((currentQuizIndex) / quizQuestions.length) * 100;
+            document.getElementById('quizProgress').style.width = `${progress}%`;
+            document.getElementById('quizCount').textContent = `Câu ${currentQuizIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('quizQuestion').innerHTML = `${q.question}<br><span class="text-sm text-gray-500">${q.questionCn || ''}</span>`;
+            
+            document.getElementById('feedbackArea').classList.add('hidden');
+            
+            document.getElementById('listenBtnArea').classList.add('hidden');
+            document.getElementById('speakBtnArea').classList.add('hidden');
+            document.getElementById('optionsArea').classList.add('hidden');
+            document.getElementById('inputArea').classList.add('hidden');
+            
+            if (q.type === 'listen') {
+                document.getElementById('listenBtnArea').classList.remove('hidden');
+                document.getElementById('optionsArea').classList.remove('hidden');
+                renderOptions(q.options);
+                setTimeout(() => speakChinese(q.word.hanzi), 500);
+            }
+            else if (q.type === 'read') {
+                document.getElementById('optionsArea').classList.remove('hidden');
+                renderOptions(q.options);
+            }
+            else if (q.type === 'write') {
+                document.getElementById('inputArea').classList.remove('hidden');
+                document.getElementById('answerInput').value = '';
+                setTimeout(() => document.getElementById('answerInput').focus(), 100);
+            }
+            else if (q.type === 'speak') {
+                document.getElementById('speakBtnArea').classList.remove('hidden');
+                setTimeout(() => speakChinese(q.answer), 500);
+            }
+        }
+
+        function renderOptions(options) {
+            const container = document.getElementById('optionsArea');
+            container.innerHTML = options.map((opt, index) => `
+                <button onclick="checkAnswer('${opt}')" class="option-btn p-4 bg-white/60 rounded-xl text-left">
+                    <span class="font-medium text-gray-700">${String.fromCharCode(65 + index)}. ${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        document.getElementById('playAudioBtn').addEventListener('click', () => {
+            const q = quizQuestions[currentQuizIndex];
+            if (q.word) speakChinese(q.word.hanzi);
+        });
+
+        function checkAnswer(selected) {
+            const q = quizQuestions[currentQuizIndex];
+            const isCorrect = selected === q.answer;
+            showFeedback(isCorrect, q.answer);
+        }
+
+        function submitInputAnswer() {
+            const input = document.getElementById('answerInput').value.trim();
+            const q = quizQuestions[currentQuizIndex];
+            const isCorrect = input === q.answer;
+            showFeedback(isCorrect, q.answer);
+        }
+
+        function showFeedback(isCorrect, correctAnswer) {
+            const feedbackArea = document.getElementById('feedbackArea');
+            const feedbackText = document.getElementById('feedbackText');
+            const feedbackExplain = document.getElementById('feedbackExplain');
+            const retryBtn = document.getElementById('retryBtn');
+            const nextBtn = document.getElementById('nextQBtn');
+            
+            feedbackArea.classList.remove('hidden');
+            
+            if (isCorrect) {
+                correctCount++;
+                studyStats.correct++;
+                feedbackArea.className = 'text-center p-4 rounded-xl mb-4 bg-emerald-50';
+                feedbackText.textContent = '✅ Đúng rồi! | 答对了！';
+                feedbackText.className = 'font-bold text-lg text-emerald-700';
+                feedbackExplain.textContent = `Đáp án đúng: ${correctAnswer}`;
+                retryBtn.classList.add('hidden');
+                nextBtn.classList.remove('hidden');
+                playSound('correct');
+                
+                if (Math.random() > 0.7) {
+                    showEncourage('⭐', 'Tuyệt vời!', 'Bạn nhớ từ này rất tốt!');
+                }
+            } else {
+                wrongCount++;
+                feedbackArea.className = 'text-center p-4 rounded-xl mb-4 bg-orange-50';
+                feedbackText.textContent = '⚠️ Sai rồi, thử lại nhé';
+                feedbackText.className = 'font-bold text-lg text-orange-700';
+                feedbackExplain.textContent = `Đáp án đúng là: ${correctAnswer}`;
+                retryBtn.classList.remove('hidden');
+                nextBtn.classList.add('hidden');
+                playSound('wrong');
+                addToWrongBook(quizQuestions[currentQuizIndex]);
+            }
+            
+            studyStats.total++;
+            saveStats();
+        }
+
+        document.getElementById('retryBtn').addEventListener('click', () => {
+            document.getElementById('feedbackArea').classList.add('hidden');
+            if (currentSkill === 'write') {
+                document.getElementById('answerInput').value = '';
+                document.getElementById('answerInput').focus();
+            }
+        });
+
+        document.getElementById('nextQBtn').addEventListener('click', () => {
+            currentQuizIndex++;
+            if (currentQuizIndex >= quizQuestions.length) {
+                showExerciseResult();
+            } else {
+                renderQuestion();
+            }
+        });
+
+        function showExerciseResult() {
+            document.querySelector('#quizArea .glass-card').classList.add('hidden');
+            document.getElementById('exerciseResult').classList.remove('hidden');
+            document.getElementById('resultCorrect').textContent = correctCount;
+            document.getElementById('resultWrong').textContent = wrongCount;
+            
+            studyStats.exercises++;
+            saveStats();
+            
+            showEncourage('🏆', 'Hoàn thành bài tập!', 'Bạn đã nỗ lực rất nhiều!');
+        }
+
+        function exitExercise() {
+            document.getElementById('quizArea').classList.add('hidden');
+            document.getElementById('exerciseTypeSelect').classList.remove('hidden');
+            document.querySelector('#quizArea .glass-card').classList.remove('hidden');
+            updateStats();
+            updateWrongList();
+        }
+
+        function continueExercise() {
+            document.querySelector('#quizArea .glass-card').classList.remove('hidden');
+            document.getElementById('exerciseResult').classList.add('hidden');
+            generateQuestions();
+            currentQuizIndex = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            renderQuestion();
+        }
+
+        // ===================== 口语评测 =====================
+        let recognition = null;
+        
+        document.getElementById('recordBtn').addEventListener('click', () => {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert('Trình duyệt không hỗ trợ nhận dạng giọng nói. Vui lòng dùng Chrome.');
+                return;
+            }
+            
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = 'zh-CN';
+            recognition.interimResults = false;
+            
+            const btn = document.getElementById('recordBtn');
+            btn.classList.add('bg-red-500');
+            btn.classList.remove('bg-emerald-500');
+            
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const q = quizQuestions[currentQuizIndex];
+                const isCorrect = transcript.includes(q.answer);
+                showFeedback(isCorrect, q.answer);
+            };
+            
+            recognition.onend = () => {
+                btn.classList.remove('bg-red-500');
+                btn.classList.add('bg-emerald-500');
+            };
+            
+            recognition.start();
+        });
+
+        // ===================== 错题本模块 =====================
+        function addToWrongBook(question) {
+            const exists = wrongBook.some(w => 
+                w.question === question.question && w.answer === question.answer
+            );
+            
+            if (!exists) {
+                wrongBook.push({
+                    ...question,
+                    courseId: currentCourse.id,
+                    addTime: new Date().toISOString()
+                });
+                localStorage.setItem('wrongBook', JSON.stringify(wrongBook));
+            }
+        }
+
+        function renderWrongList() {
+            const container = document.getElementById('wrongList');
+            const emptyTip = document.getElementById('emptyWrong');
+            
+            if (wrongBook.length === 0) {
+                container.innerHTML = '';
+                emptyTip.classList.remove('hidden');
+                return;
+            }
+            
+            emptyTip.classList.add('hidden');
+            container.innerHTML = wrongBook.map((item, index) => `
+                <div class="glass-card rounded-xl p-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <span class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-medium">
+                                ${item.type === 'listen' ? 'Nghe' : item.type === 'read' ? 'Đọc' : item.type === 'write' ? 'Viết' : 'Nói'}
+                            </span>
+                            <p class="font-medium text-gray-800 mt-2">${item.question}</p>
+                            <p class="text-sm text-emerald-600 mt-1">Đáp án đúng: ${item.answer}</p>
+                        </div>
+                        <button onclick="removeWrong(${index})" class="text-gray-400 hover:text-red-500 ml-3 w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50 transition-colors">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeWrong(index) {
+            wrongBook.splice(index, 1);
+            localStorage.setItem('wrongBook', JSON.stringify(wrongBook));
+            renderWrongList();
+            updateStats();
+        }
+
+        function filterWrong(type) {
+            document.querySelectorAll('.wrong-filter').forEach(btn => {
+                btn.classList.remove('bg-violet-100', 'text-violet-700');
+                btn.classList.add('btn-ghost');
+            });
+            event.target.classList.add('bg-violet-100', 'text-violet-700');
+            event.target.classList.remove('btn-ghost');
+            renderWrongList();
+        }
+
+        function updateWrongList() {
+            renderWrongList();
+        }
+
+        // ===================== 情景小电影模块 =====================
+        function initMovie() {
+            document.getElementById('playMovieBtn').addEventListener('click', playMovie);
+            document.getElementById('pauseMovieBtn').addEventListener('click', pauseMovie);
+        }
+
+        function updateMovieVocab() {
+            const container = document.getElementById('movieVocab');
+            container.innerHTML = currentCourse.vocab.slice(0, 6).map(word => 
+                `<span class="px-3 py-1.5 bg-violet-50 text-violet-700 rounded-full text-sm">${word.hanzi} ${word.pinyin}</span>`
+            ).join('');
+        }
+
+        const movieScripts = {
+            1: [
+                { cn: "小兰第一天去汉语学校。", py: "Xiǎo Lán dì yī tiān qù hànyǔ xuéxiào.", vi: "Tiểu Lan đi trường tiếng Trung ngày đầu tiên." },
+                { cn: "你好！", py: "nǐ hǎo!", vi: "Xin chào!" },
+                { cn: "您好！请问您叫什么名字？", py: "nín hǎo! qǐngwèn nín jiào shénme míngzì?", vi: "Xin chào ạ! Xin hỏi tên của bạn là gì ạ?" },
+                { cn: "我叫小兰。我是越南人。", py: "wǒ jiào Xiǎo Lán. wǒ shì Yuènán rén.", vi: "Tôi tên là Tiểu Lan. Tôi là người Việt Nam." },
+                { cn: "欢迎你！我们一起学习吧！", py: "huānyíng nǐ! wǒmen yīqǐ xuéxí ba!", vi: "Chào mừng bạn! Chúng ta cùng học nhé!" }
+            ]
+        };
+
+        function playMovie() {
+            const script = movieScripts[currentCourse.id] || movieScripts[1];
+            currentMovieScene = 0;
+            
+            document.getElementById('playMovieBtn').classList.add('hidden');
+            document.getElementById('pauseMovieBtn').classList.remove('hidden');
+            
+            playScene(script);
+        }
+
+        function playScene(script) {
+            if (currentMovieScene >= script.length) {
+                pauseMovie();
+                showEncourage('🎬', 'Xem phim xong!', 'Bạn nhớ được bao nhiêu từ vựng rồi?');
+                return;
+            }
+            
+            const scene = script[currentMovieScene];
+            
+            // Cập nhật phụ đề
+            document.getElementById('movieSubtitleCn').textContent = scene.cn;
+            document.getElementById('movieSubtitlePy').textContent = scene.py;
+            document.getElementById('movieSubtitleViet').textContent = scene.vi;
+            
+            // Cập nhật tiến độ
+            const progress = ((currentMovieScene + 1) / script.length) * 100;
+            document.getElementById('movieProgress').style.width = `${progress}%`;
+            
+            // Đọc âm thanh
+            speakChinese(scene.cn);
+            
+            // Chuyển cảnh
+            movieTimer = setTimeout(() => {
+                currentMovieScene++;
+                playScene(script);
+            }, 3500);
+        }
+
+        function pauseMovie() {
+            clearTimeout(movieTimer);
+            window.speechSynthesis.cancel();
+            document.getElementById('playMovieBtn').classList.remove('hidden');
+            document.getElementById('pauseMovieBtn').classList.add('hidden');
+        }
+
+        function exitMovie() {
+            pauseMovie();
+            switchPage('home');
+        }
+
+        // ===================== 趣味游戏模块 =====================
+        function backToGameSelect() {
+            document.getElementById('memoryGame').classList.add('hidden');
+            document.getElementById('whackGame').classList.add('hidden');
+            document.getElementById('gameSelect').classList.remove('hidden');
+        }
+
+        // --- Game 1: Lật thẻ ghép đôi ---
+        let memoryScore = 0;
+        let memoryTime = 0;
+        let memoryTimer = null;
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        function startGame(type) {
+            document.getElementById('gameSelect').classList.add('hidden');
+            
+            if (type === 'memory') {
+                document.getElementById('memoryGame').classList.remove('hidden');
+                initMemoryGame();
+            } else if (type === 'whack') {
+                document.getElementById('whackGame').classList.remove('hidden');
+                initWhackGame();
+            }
+        }
+
+        function initMemoryGame() {
+            memoryScore = 0;
+            memoryTime = 0;
+            matchedPairs = 0;
+            flippedCards = [];
+            
+            document.getElementById('memoryScore').textContent = '0';
+            document.getElementById('memoryTime').textContent = '0';
+            
+            // Chọn 8 từ ngẫu nhiên
+            const shuffled = [...currentCourse.vocab].sort(() => Math.random() - 0.5).slice(0, 8);
+            const cards = [];
+            
+            shuffled.forEach(word => {
+                cards.push({ type: 'hanzi', content: word.hanzi, match: word.hanzi });
+                cards.push({ type: 'viet', content: word.viet, match: word.hanzi });
+            });
+            
+            cards.sort(() => Math.random() - 0.5);
+            
+            const board = document.getElementById('memoryBoard');
+            board.innerHTML = cards.map((card, index) => `
+                <div class="game-card h-24" data-index="${index}" data-match="${card.match}" onclick="flipMemoryCard(${index})">
+                    <div class="game-card-inner">
+                        <div class="game-card-front">?</div>
+                        <div class="game-card-back text-${card.type === 'hanzi' ? 'xl' : 'base'}">${card.content}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Bắt đầu đếm thời gian
+            clearInterval(memoryTimer);
+            memoryTimer = setInterval(() => {
+                memoryTime++;
+                document.getElementById('memoryTime').textContent = memoryTime;
+            }, 1000);
+        }
+
+        function flipMemoryCard(index) {
+            const card = document.querySelector(`.game-card[data-index="${index}"]`);
+            
+            if (card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2) {
+                return;
+            }
+            
+            card.classList.add('flipped');
+            flippedCards.push(index);
+            
+            if (flippedCards.length === 2) {
+                const card1 = document.querySelector(`.game-card[data-index="${flippedCards[0]}"]`);
+                const card2 = document.querySelector(`.game-card[data-index="${flippedCards[1]}"]`);
+                
+                if (card1.dataset.match === card2.dataset.match) {
+                    // Khớp
+                    setTimeout(() => {
+                        card1.classList.add('matched');
+                        card2.classList.add('matched');
+                        matchedPairs++;
+                        memoryScore += 10;
+                        document.getElementById('memoryScore').textContent = memoryScore;
+                        playSound('correct');
+                        
+                        flippedCards = [];
+                        
+                        // Kiểm tra thắng
+                        if (matchedPairs === 8) {
+                            clearInterval(memoryTimer);
+                            if (memoryScore > studyStats.gameHighScore) {
+                                studyStats.gameHighScore = memoryScore;
+                                saveStats();
+                            }
+                            showEncourage('🏆', 'Chiến thắng!', `Bạn hoàn thành trong ${memoryTime} giây!`);
+                        }
+                    }, 500);
+                } else {
+                    // Không khớp
+                    setTimeout(() => {
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        flippedCards = [];
+                        playSound('wrong');
+                    }, 1000);
+                }
+            }
+        }
+
+        // --- Game 2: Đập chuột chữ Hán ---
+        let whackScore = 0;
+        let whackTime = 30;
+        let whackTimer = null;
+        let whackInterval = null;
+        let currentTargetWord = null;
+
+        function initWhackGame() {
+            whackScore = 0;
+            whackTime = 30;
+            
+            document.getElementById('whackScore').textContent = '0';
+            document.getElementById('whackTime').textContent = '30';
+            
+            // Tạo 9 ổ chuột
+            const board = document.getElementById('whackBoard');
+            board.innerHTML = Array(9).fill(0).map((_, i) => `
+                <div class="hole h-28 flex items-end justify-center" data-hole="${i}">
+                    <div class="mole" data-mole="${i}">🐹</div>
+                </div>
+            `).join('');
+            
+            // Gắn sự kiện click
+            document.querySelectorAll('.mole').forEach(mole => {
+                mole.addEventListener('click', (e) => {
+                    const holeIndex = e.target.dataset.mole;
+                    whackMole(holeIndex);
+                });
+            });
+            
+            // Bắt đầu game
+            clearInterval(whackTimer);
+            clearInterval(whackInterval);
+            
+            whackTimer = setInterval(() => {
+                whackTime--;
+                document.getElementById('whackTime').textContent = whackTime;
+                
+                if (whackTime <= 0) {
+                    endWhackGame();
+                }
+            }, 1000);
+            
+            whackInterval = setInterval(() => {
+                showRandomMole();
+            }, 1200);
+            
+            showRandomMole();
+        }
+
+        function showRandomMole() {
+            // Ẩn tất cả chuột
+            document.querySelectorAll('.hole').forEach(h => h.classList.remove('up'));
+            
+            // Chọn ngẫu nhiên 1-2 ổ
+            const randomHole = Math.floor(Math.random() * 9);
+            const hole = document.querySelector(`.hole[data-hole="${randomHole}"]`);
+            const mole = hole.querySelector('.mole');
+            
+            // Chọn từ ngẫu nhiên làm mục tiêu
+            const randomWord = currentCourse.vocab[Math.floor(Math.random() * currentCourse.vocab.length)];
+            currentTargetWord = randomWord;
+            mole.textContent = randomWord.hanzi;
+            
+            // Cập nhật gợi ý
+            document.getElementById('whackHint').innerHTML = `Hãy đập chuột có nghĩa: <strong>${randomWord.viet}</strong>`;
+            
+            hole.classList.add('up');
+            
+            // Tự động xuống sau 1s
+            setTimeout(() => {
+                hole.classList.remove('up');
+            }, 1000);
+        }
+
+        function whackMole(index) {
+            const hole = document.querySelector(`.hole[data-hole="${index}"]`);
+            if (!hole.classList.contains('up')) return;
+            
+            const mole = hole.querySelector('.mole');
+            const word = currentCourse.vocab.find(w => w.hanzi === mole.textContent);
+            
+            if (word && word.hanzi === currentTargetWord.hanzi) {
+                whackScore += 10;
+                document.getElementById('whackScore').textContent = whackScore;
+                playSound('correct');
+                mole.textContent = '✅';
+            } else {
+                whackScore -= 5;
+                document.getElementById('whackScore').textContent = Math.max(0, whackScore);
+                playSound('wrong');
+                mole.textContent = '❌';
+            }
+            
+            setTimeout(() => {
+                hole.classList.remove('up');
+            }, 300);
+        }
+
+        function endWhackGame() {
+            clearInterval(whackTimer);
+            clearInterval(whackInterval);
+            
+            document.querySelectorAll('.hole').forEach(h => h.classList.remove('up'));
+            
+            if (whackScore > studyStats.gameHighScore) {
+                studyStats.gameHighScore = whackScore;
+                saveStats();
+            }
+            
+            showEncourage('⏰', 'Hết giờ!', `Bạn được ${whackScore} điểm!`);
+        }
+
+        // ===================== 教师中心 =====================
+        function updateTeacherDashboard() {
+            document.getElementById('teacher-total-ex').textContent = studyStats.exercises;
+            const accuracy = studyStats.total > 0 ? Math.round((studyStats.correct / studyStats.total) * 100) : 0;
+            document.getElementById('teacher-avg').textContent = `${accuracy}%`;
+            document.getElementById('teacher-progress').textContent = `${Math.round((studyStats.words / currentCourse.vocab.length) * 100)}%`;
+            
+            const statsContainer = document.getElementById('teacher-wrong-stats');
+            if (wrongBook.length === 0) {
+                statsContainer.innerHTML = '<p class="text-gray-400 text-sm">Chưa có dữ liệu</p>';
+            } else {
+                const typeCount = {};
+                wrongBook.forEach(w => {
+                    typeCount[w.type] = (typeCount[w.type] || 0) + 1;
+                });
+                
+                statsContainer.innerHTML = Object.entries(typeCount).map(([type, count]) => `
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600">Kỹ năng ${type === 'listen' ? 'nghe' : type === 'speak' ? 'nói' : type === 'read' ? 'đọc' : 'viết'}</span>
+                        <span class="font-medium text-orange-600">${count} câu</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ===================== 音乐与音效 =====================
+        function initMusic() {
+            const toggleBtn = document.getElementById('musicToggle');
+            const bgMusic = document.getElementById('bgMusic');
+            
+            toggleBtn.addEventListener('click', () => {
+                isMusicOn = !isMusicOn;
+                if (isMusicOn) {
+                    bgMusic.play().catch(() => {});
+                    document.getElementById('musicOn').classList.remove('hidden');
+                    document.getElementById('musicOff').classList.add('hidden');
+                } else {
+                    bgMusic.pause();
+                    document.getElementById('musicOn').classList.add('hidden');
+                    document.getElementById('musicOff').classList.remove('hidden');
+                }
+            });
+        }
+
+        function playSound(type) {
+            const sound = type === 'correct' ? document.getElementById('correctSound') : document.getElementById('wrongSound');
+            sound.currentTime = 0;
+            sound.play().catch(() => {});
+        }
+
+        // ===================== 鼓励动画 =====================
+        function showEncourage(emoji, title, sub) {
+            const modal = document.getElementById('encourageModal');
+            document.getElementById('encourageEmoji').textContent = emoji;
+            document.getElementById('encourageTitle').textContent = title;
+            document.getElementById('encourageSub').textContent = sub;
+            
+            modal.classList.remove('hidden');
+            modal.querySelector('div').classList.remove('pop-in');
+            void modal.querySelector('div').offsetWidth;
+            modal.querySelector('div').classList.add('pop-in');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 1800);
+        }
+
+        // ===================== 数据持久化 =====================
+        function saveStats() {
+            localStorage.setItem('studyStats', JSON.stringify(studyStats));
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('stat-words').textContent = studyStats.words;
+            document.getElementById('stat-exercise').textContent = studyStats.exercises;
+            const accuracy = studyStats.total > 0 ? Math.round((studyStats.correct / studyStats.total) * 100) : 0;
+            document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('stat-game').textContent = studyStats.gameHighScore || 0;
+        }
+
+        // 回车提交答案
+        document.getElementById('answerInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') submitInputAnswer();
+        });
+
+        function startExercise() {
+            // Hàm tương thích ngược
+        }
+    </script>
+</body>
+</html>
